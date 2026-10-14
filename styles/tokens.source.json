@@ -1,0 +1,399 @@
+{
+  "name": "Hommi",
+  "version": 1,
+  "color": {
+    "themes": [
+      {
+        "id": "papel",
+        "name": "Papel"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "paper",
+        "value": "#F3F1EA",
+        "usage": "Fondo de página por defecto: el papel crema de la marca. Todo se apoya sobre él."
+      },
+      {
+        "name": "paper-deep",
+        "value": "#E9E6DD",
+        "usage": "Fondo de secciones alternas, zonas de apoyo y estados hover sobre paper."
+      },
+      {
+        "name": "card",
+        "value": "#FFFFFF",
+        "usage": "Tarjetas, inputs, opciones y mockups de app. El blanco es el relleno de las ilustraciones."
+      },
+      {
+        "name": "ink",
+        "value": "#141413",
+        "usage": "Texto principal, titulares, trazo de ilustraciones y botón principal. 16:1 sobre paper, 18:1 sobre card."
+      },
+      {
+        "name": "ink-soft",
+        "value": "#3D3C38",
+        "usage": "Texto de cuerpo largo y etiquetas de campo sobre paper, paper-deep y card (≥8.8:1)."
+      },
+      {
+        "name": "ink-muted",
+        "value": "#686660",
+        "usage": "Texto secundario: subtítulos, metadatos, ayudas. 5.1:1 sobre paper, 5.7:1 sobre card, 4.6:1 sobre paper-deep."
+      },
+      {
+        "name": "line",
+        "value": "#D8D4C9",
+        "usage": "Filetes y separadores decorativos. Nunca como único borde de un control."
+      },
+      {
+        "name": "line-strong",
+        "value": "#8C897F",
+        "usage": "Borde de inputs y opciones sin seleccionar sobre card (3.5:1) y paper (3.1:1)."
+      },
+      {
+        "name": "on-ink",
+        "value": "#F3F1EA",
+        "usage": "Texto e iconos sobre fondos ink (botón principal, bloques invertidos)."
+      },
+      {
+        "name": "spark",
+        "value": "#E7AD2B",
+        "usage": "Amarillo chispa: el único acento, sale de los destellos del logo. Solo en el logotipo, las ilustraciones y pequeños detalles de celebración. Nunca para texto (2:1 sobre paper)."
+      },
+      {
+        "name": "pastel-cielo",
+        "value": "#BBD4F1",
+        "usage": "Pastel Cielo: fondo para destacar módulos (tarjetas, banners, secciones). Nunca para texto ni para botones."
+      },
+      {
+        "name": "on-cielo",
+        "value": "#152539",
+        "usage": "Titulares e iconos sobre pastel-cielo (≥9:1)."
+      },
+      {
+        "name": "on-cielo-soft",
+        "value": "#33455A",
+        "usage": "Texto de cuerpo sobre pastel-cielo (≥6:1)."
+      },
+      {
+        "name": "pastel-mantequilla",
+        "value": "#F2E098",
+        "usage": "Pastel Mantequilla: fondo para destacar módulos (tarjetas, banners, secciones). Nunca para texto ni para botones."
+      },
+      {
+        "name": "on-mantequilla",
+        "value": "#2D220C",
+        "usage": "Titulares e iconos sobre pastel-mantequilla (≥9:1)."
+      },
+      {
+        "name": "on-mantequilla-soft",
+        "value": "#504425",
+        "usage": "Texto de cuerpo sobre pastel-mantequilla (≥6:1)."
+      },
+      {
+        "name": "pastel-rosa",
+        "value": "#EFCFDF",
+        "usage": "Pastel Rosa: fondo para destacar módulos (tarjetas, banners, secciones). Nunca para texto ni para botones."
+      },
+      {
+        "name": "on-rosa",
+        "value": "#321B27",
+        "usage": "Titulares e iconos sobre pastel-rosa (≥9:1)."
+      },
+      {
+        "name": "on-rosa-soft",
+        "value": "#543B48",
+        "usage": "Texto de cuerpo sobre pastel-rosa (≥6:1)."
+      },
+      {
+        "name": "pastel-melocoton",
+        "value": "#EEB7A3",
+        "usage": "Pastel Melocotón: fondo para destacar módulos (tarjetas, banners, secciones). Nunca para texto ni para botones."
+      },
+      {
+        "name": "on-melocoton",
+        "value": "#371A11",
+        "usage": "Titulares e iconos sobre pastel-melocoton (≥9:1)."
+      },
+      {
+        "name": "on-melocoton-soft",
+        "value": "#5A3529",
+        "usage": "Texto de cuerpo sobre pastel-melocoton (≥6:1)."
+      },
+      {
+        "name": "ok",
+        "value": "#2E6A40",
+        "usage": "Estado positivo (garantía en vigor, pago al día). Siempre con palabra o icono. Texto sobre paper, card y ok-soft."
+      },
+      {
+        "name": "ok-soft",
+        "value": "#E1EDE2",
+        "usage": "Fondo de la insignia de estado positivo."
+      },
+      {
+        "name": "warn",
+        "value": "#8A5300",
+        "usage": "Aviso (vence pronto, falta un dato). Siempre con palabra. Texto sobre paper, card y warn-soft."
+      },
+      {
+        "name": "warn-soft",
+        "value": "#F5E9D3",
+        "usage": "Fondo de la insignia de aviso."
+      },
+      {
+        "name": "danger",
+        "value": "#A0372B",
+        "usage": "Error o caducado. Siempre con palabra. Texto sobre paper, card y danger-soft."
+      },
+      {
+        "name": "danger-soft",
+        "value": "#F6E1DD",
+        "usage": "Fondo de la insignia de error."
+      },
+      {
+        "name": "focus",
+        "value": "{ink}",
+        "usage": "Anillo de foco: contorno sólido de 2px en ink con 2px de separación. 16:1 sobre paper."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {
+      "serif": "\"Fraunces\", \"Iowan Old Style\", Georgia, serif",
+      "sans": "\"Geist\", \"Helvetica Neue\", Arial, sans-serif",
+      "mono": "\"Geist Mono\", \"SF Mono\", Menlo, monospace"
+    },
+    "groups": [
+      {
+        "name": "Titulares",
+        "family": "serif",
+        "styles": [
+          {
+            "name": "display-xl",
+            "fontSize": "88px",
+            "lineHeight": "84px",
+            "fontWeight": 400,
+            "letterSpacing": "-0.02em",
+            "sample": "Tu casa, en orden.",
+            "usage": "Titular del hero de la landing. Una sola vez por página. Fraunces 400 con ejes SOFT 40 y WONK 0."
+          },
+          {
+            "name": "display-l",
+            "fontSize": "60px",
+            "lineHeight": "60px",
+            "fontWeight": 400,
+            "letterSpacing": "-0.015em",
+            "sample": "Todo lo de tu casa, en un solo sitio.",
+            "usage": "Titulares de sección en la landing; hero en móvil. Fraunces 400 con ejes SOFT 40 y WONK 0."
+          },
+          {
+            "name": "title-1",
+            "fontSize": "40px",
+            "lineHeight": "44px",
+            "fontWeight": 400,
+            "letterSpacing": "-0.01em",
+            "sample": "¿Cuánto vale hoy tu casa?",
+            "usage": "Títulos de pantalla en la app y preguntas del onboarding. Fraunces 400 con ejes SOFT 40 y WONK 0."
+          },
+          {
+            "name": "title-2",
+            "fontSize": "28px",
+            "lineHeight": "34px",
+            "fontWeight": 400,
+            "letterSpacing": "-0.01em",
+            "sample": "Garantías y equipos",
+            "usage": "Títulos de bloque y de tarjeta destacada. Fraunces 400 con ejes SOFT 40 y WONK 0."
+          }
+        ]
+      },
+      {
+        "name": "Texto",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "heading",
+            "fontSize": "18px",
+            "lineHeight": "26px",
+            "fontWeight": 600,
+            "letterSpacing": "-0.01em",
+            "sample": "Caldera Junkers Cerapur",
+            "usage": "Nombre de un elemento en listas y tarjetas."
+          },
+          {
+            "name": "body-l",
+            "fontSize": "19px",
+            "lineHeight": "30px",
+            "fontWeight": 400,
+            "sample": "Sube una foto de la factura y Hommi la ordena sola.",
+            "usage": "Subtítulo del hero y entradillas, en ink-muted."
+          },
+          {
+            "name": "body",
+            "fontSize": "16px",
+            "lineHeight": "26px",
+            "fontWeight": 400,
+            "sample": "Te avisamos un mes antes de que caduque la garantía.",
+            "usage": "Texto corrido por defecto."
+          },
+          {
+            "name": "small",
+            "fontSize": "14px",
+            "lineHeight": "21px",
+            "fontWeight": 400,
+            "sample": "Lo usamos para estimar el valor de tu casa.",
+            "usage": "Ayudas de campo, notas al pie, metadatos."
+          }
+        ]
+      },
+      {
+        "name": "Utilidad",
+        "family": "mono",
+        "styles": [
+          {
+            "name": "eyebrow",
+            "fontSize": "16px",
+            "lineHeight": "22px",
+            "fontWeight": 600,
+            "letterSpacing": "0.2em",
+            "sample": "así funciona",
+            "usage": "Antetítulo en minúsculas sobre un titular (Geist 600, muy espaciado). En ink-muted.",
+            "family": "sans"
+          },
+          {
+            "name": "label",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": 600,
+            "letterSpacing": "0.18em",
+            "sample": "CÓMO FUNCIONA",
+            "usage": "Etiquetas de sección y de columna, en mayúsculas (Geist 600).",
+            "family": "sans"
+          },
+          {
+            "name": "number-l",
+            "fontSize": "44px",
+            "lineHeight": "48px",
+            "fontWeight": 500,
+            "letterSpacing": "-0.02em",
+            "sample": "245.000 €",
+            "usage": "Cifras protagonistas: valor, gasto anual, m²."
+          },
+          {
+            "name": "number",
+            "fontSize": "15px",
+            "lineHeight": "22px",
+            "fontWeight": 500,
+            "sample": "12/03/2027 · 1.240 €",
+            "usage": "Fechas, importes y referencias dentro de listas."
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {
+        "name": "space-1",
+        "value": "4px",
+        "usage": "Separación entre icono y texto."
+      },
+      {
+        "name": "space-2",
+        "value": "8px",
+        "usage": "Separación interna de insignias y grupos muy juntos."
+      },
+      {
+        "name": "space-3",
+        "value": "12px",
+        "usage": "Separación entre etiqueta e input."
+      },
+      {
+        "name": "space-4",
+        "value": "16px",
+        "usage": "Margen lateral mínimo en móvil; padding de filas."
+      },
+      {
+        "name": "space-6",
+        "value": "24px",
+        "usage": "Padding de tarjetas; separación entre campos."
+      },
+      {
+        "name": "space-8",
+        "value": "32px",
+        "usage": "Separación entre bloques dentro de una sección."
+      },
+      {
+        "name": "space-12",
+        "value": "48px",
+        "usage": "Separación entre titular y contenido de sección."
+      },
+      {
+        "name": "space-16",
+        "value": "64px",
+        "usage": "Margen lateral en escritorio."
+      },
+      {
+        "name": "space-24",
+        "value": "96px",
+        "usage": "Separación vertical entre secciones de la landing (móvil)."
+      },
+      {
+        "name": "space-32",
+        "value": "128px",
+        "usage": "Separación vertical entre secciones de la landing (escritorio)."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": [
+      {
+        "name": "radius-sm",
+        "value": "8px",
+        "usage": "Insignias cuadradas, miniaturas de documento."
+      },
+      {
+        "name": "radius-md",
+        "value": "14px",
+        "usage": "Inputs, opciones y filas destacadas."
+      },
+      {
+        "name": "radius-lg",
+        "value": "22px",
+        "usage": "Tarjetas y marcos de mockup."
+      },
+      {
+        "name": "radius-pill",
+        "value": "999px",
+        "usage": "Botones e insignias de estado."
+      }
+    ]
+  },
+  "shadow": {
+    "tokens": [
+      {
+        "name": "shadow-card",
+        "value": "0 1px 0 rgba(20,20,19,0.04), 0 10px 30px -14px rgba(20,20,19,0.18)",
+        "usage": "Tarjetas y mockups que flotan sobre paper. Nunca en botones."
+      }
+    ]
+  },
+  "stroke": {
+    "tokens": [
+      {
+        "name": "stroke-illustration",
+        "value": "4.5px",
+        "usage": "Grosor de trazo de las ilustraciones a su tamaño de dibujo (lienzo de 240px)."
+      },
+      {
+        "name": "stroke-icon",
+        "value": "1.75px",
+        "usage": "Grosor de trazo de los iconos de interfaz a 24px."
+      },
+      {
+        "name": "stroke-control",
+        "value": "1.5px",
+        "usage": "Borde de inputs, opciones y botón secundario."
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/components.css";
+
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+
+body {
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-family: var(--ff-sans);
+  font-size: 16px;
+  line-height: 26px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* En móvil los titulares bajan de tamaño (el display a ~52px; display-l a la escala de title-1). */
+@media (max-width: 767px) {
+  .t-display-xl { font-size: 52px; line-height: 54px; }
+  .t-display-l { font-size: 40px; line-height: 44px; }
+  .t-title-1 { font-size: 34px; line-height: 38px; }
+  .t-number-l { font-size: 40px; line-height: 44px; }
+}
+
+h1, h2, h3 { color: var(--ink); margin: 0; }
+
+.t-eyebrow { text-transform: lowercase; color: var(--ink-muted); }
+
+/* Aparición suave al hacer scroll (ver components/Reveal.tsx). */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity 400ms ease, transform 400ms ease; }
+.reveal[data-visible="true"] { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+.sr-only-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }

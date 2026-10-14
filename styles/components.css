@@ -1,0 +1,51 @@
+/* Componentes del design system (clases hg-…). Reconstruidos a partir de los README y previews
+   de Button, Field y HouseCard, y de las reglas del README del design system.
+   Solo usan tokens (styles/tokens.css). */
+
+.hg-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 48px; padding: 0 var(--space-6);
+  border: var(--stroke-control) solid var(--ink); border-radius: var(--radius-pill);
+  background: var(--ink); color: var(--on-ink);
+  font-family: var(--ff-sans); font-size: 16px; line-height: 22px; font-weight: 600;
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+  transition: background-color 200ms ease, color 200ms ease, opacity 200ms ease;
+}
+.hg-btn:hover:not(:disabled) { background: var(--ink-soft); border-color: var(--ink-soft); }
+.hg-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.hg-btn--secondary { background: transparent; color: var(--ink); }
+.hg-btn--secondary:hover:not(:disabled) { background: var(--paper-deep); border-color: var(--ink); color: var(--ink); }
+.hg-btn--link { background: transparent; border-color: transparent; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; padding: 0 var(--space-2); }
+.hg-btn--link:hover:not(:disabled) { background: transparent; border-color: transparent; text-decoration-thickness: 2px; }
+.hg-btn--block { width: 100%; min-height: 56px; }
+.hg-btn--sm { min-height: 40px; padding: 0 var(--space-4); font-size: 15px; }
+
+.hg-field { display: flex; flex-direction: column; gap: var(--space-2); }
+.hg-field label { font-size: 15px; line-height: 22px; font-weight: 500; color: var(--ink-soft); }
+.hg-field input {
+  width: 100%; height: 52px; padding: 0 var(--space-4);
+  background: var(--card); color: var(--ink);
+  border: var(--stroke-control) solid var(--line-strong); border-radius: var(--radius-md);
+  font-family: var(--ff-sans); font-size: 16px;
+}
+.hg-field input::placeholder { color: var(--ink-muted); opacity: 1; }
+.hg-field__help { margin: 0; font-size: 14px; line-height: 21px; color: var(--ink-muted); }
+.hg-field--error input { border-color: var(--danger); }
+.hg-field--error .hg-field__help { color: var(--danger); }
+.hg-field__suffix { display: flex; align-items: center; gap: var(--space-2); }
+.hg-field__suffix span { color: var(--ink-muted); }
+
+.hg-card { background: var(--card); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+
+.hg-badge {
+  display: inline-flex; align-items: center; padding: 2px var(--space-3);
+  border-radius: var(--radius-pill); font-size: 13px; line-height: 20px; font-weight: 600;
+}
+.hg-badge--ok { background: var(--ok-soft); color: var(--ok); }
+.hg-badge--warn { background: var(--warn-soft); color: var(--warn); }
+.hg-badge--danger { background: var(--danger-soft); color: var(--danger); }
+
+.hg-mono { font-family: var(--ff-mono); }
+
+/* Foco de teclado: contorno sólido de 2px con 2px de separación, en todos los controles. */
+:where(a, button, input, summary, [tabindex]):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

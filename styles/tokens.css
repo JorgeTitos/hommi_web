@@ -1,0 +1,204 @@
+/* GENERADO por scripts/build-tokens.mjs desde styles/tokens.source.json. No editar a mano. */
+:root {
+  --paper: #F3F1EA;
+  --paper-deep: #E9E6DD;
+  --card: #FFFFFF;
+  --ink: #141413;
+  --ink-soft: #3D3C38;
+  --ink-muted: #686660;
+  --line: #D8D4C9;
+  --line-strong: #8C897F;
+  --on-ink: #F3F1EA;
+  --spark: #E7AD2B;
+  --pastel-cielo: #BBD4F1;
+  --on-cielo: #152539;
+  --on-cielo-soft: #33455A;
+  --pastel-mantequilla: #F2E098;
+  --on-mantequilla: #2D220C;
+  --on-mantequilla-soft: #504425;
+  --pastel-rosa: #EFCFDF;
+  --on-rosa: #321B27;
+  --on-rosa-soft: #543B48;
+  --pastel-melocoton: #EEB7A3;
+  --on-melocoton: #371A11;
+  --on-melocoton-soft: #5A3529;
+  --ok: #2E6A40;
+  --ok-soft: #E1EDE2;
+  --warn: #8A5300;
+  --warn-soft: #F5E9D3;
+  --danger: #A0372B;
+  --danger-soft: #F6E1DD;
+  --focus: var(--ink);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 0 rgba(20,20,19,0.04), 0 10px 30px -14px rgba(20,20,19,0.18);
+  --stroke-illustration: 4.5px;
+  --stroke-icon: 1.75px;
+  --stroke-control: 1.5px;
+  --ff-serif: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --ff-sans: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  --ff-mono: var(--font-geist-mono), "SF Mono", Menlo, monospace;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-on-ink: var(--on-ink);
+  --color-spark: var(--spark);
+  --color-pastel-cielo: var(--pastel-cielo);
+  --color-on-cielo: var(--on-cielo);
+  --color-on-cielo-soft: var(--on-cielo-soft);
+  --color-pastel-mantequilla: var(--pastel-mantequilla);
+  --color-on-mantequilla: var(--on-mantequilla);
+  --color-on-mantequilla-soft: var(--on-mantequilla-soft);
+  --color-pastel-rosa: var(--pastel-rosa);
+  --color-on-rosa: var(--on-rosa);
+  --color-on-rosa-soft: var(--on-rosa-soft);
+  --color-pastel-melocoton: var(--pastel-melocoton);
+  --color-on-melocoton: var(--on-melocoton);
+  --color-on-melocoton-soft: var(--on-melocoton-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-focus: var(--focus);
+  --spacing-space-1: var(--space-1);
+  --spacing-space-2: var(--space-2);
+  --spacing-space-3: var(--space-3);
+  --spacing-space-4: var(--space-4);
+  --spacing-space-6: var(--space-6);
+  --spacing-space-8: var(--space-8);
+  --spacing-space-12: var(--space-12);
+  --spacing-space-16: var(--space-16);
+  --spacing-space-24: var(--space-24);
+  --spacing-space-32: var(--space-32);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-pill: var(--radius-pill);
+  --shadow-card: var(--shadow-card);
+  --font-serif: var(--ff-serif);
+  --font-sans: var(--ff-sans);
+  --font-mono: var(--ff-mono);
+}
+
+.t-display-xl {
+  font-family: var(--ff-serif);
+  font-size: 88px;
+  line-height: 84px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-variation-settings: "SOFT" 40, "WONK" 0;
+  text-wrap: balance;
+}
+
+.t-display-l {
+  font-family: var(--ff-serif);
+  font-size: 60px;
+  line-height: 60px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  font-variation-settings: "SOFT" 40, "WONK" 0;
+  text-wrap: balance;
+}
+
+.t-title-1 {
+  font-family: var(--ff-serif);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  font-variation-settings: "SOFT" 40, "WONK" 0;
+  text-wrap: balance;
+}
+
+.t-title-2 {
+  font-family: var(--ff-serif);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  font-variation-settings: "SOFT" 40, "WONK" 0;
+  text-wrap: balance;
+}
+
+.t-heading {
+  font-family: var(--ff-sans);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.t-body-l {
+  font-family: var(--ff-sans);
+  font-size: 19px;
+  line-height: 30px;
+  font-weight: 400;
+}
+
+.t-body {
+  font-family: var(--ff-sans);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+}
+
+.t-small {
+  font-family: var(--ff-sans);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 400;
+}
+
+.t-eyebrow {
+  font-family: var(--ff-sans);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.t-label {
+  font-family: var(--ff-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.t-number-l {
+  font-family: var(--ff-mono);
+  font-size: 44px;
+  line-height: 48px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.t-number {
+  font-family: var(--ff-mono);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+}
