@@ -21,16 +21,16 @@ type Cfg = {
   grid: string;
   /** "float": absoluta en escritorio · "top": encima del texto · "bottom": debajo del texto */
   place: "float" | "top" | "bottom";
-  size: string; // tamaño de la ilustración
+  size: string; // tamaño de la ilustración en escritorio (en móvil todas miden como la del gato)
   pos?: string; // posición en escritorio (solo "float")
   extra?: string;
 };
 const cfg: Cfg[] = [
-  { grid: "md:col-start-1 md:row-start-1", place: "float", size: "h-[111px] w-[144px]", pos: "md:right-[11px] md:top-[102px]" },
-  { grid: "md:col-start-2 md:col-span-2 md:row-start-1", place: "float", size: "h-[159px] w-[222px]", pos: "md:right-[23px] md:top-[66px]" },
-  { grid: "md:col-start-1 md:row-start-2", place: "top", size: "h-[72px] w-[117px]" },
-  { grid: "md:col-start-2 md:row-start-2", place: "bottom", size: "h-[72px] w-[114px]" },
-  { grid: "md:col-start-3 md:row-start-2", place: "top", size: "h-[72px] w-[115px]", extra: "self-end" },
+  { grid: "md:col-start-1 md:row-start-1", place: "float", size: "md:h-[111px] md:w-[144px]", pos: "md:right-[11px] md:top-[102px]" },
+  { grid: "md:col-start-2 md:col-span-2 md:row-start-1", place: "float", size: "md:h-[159px] md:w-[222px]", pos: "md:right-[23px] md:top-[66px]" },
+  { grid: "md:col-start-1 md:row-start-2", place: "top", size: "md:h-[72px] md:w-[117px]" },
+  { grid: "md:col-start-2 md:row-start-2", place: "bottom", size: "md:h-[72px] md:w-[114px]" },
+  { grid: "md:col-start-3 md:row-start-2", place: "top", size: "md:h-[72px] md:w-[115px]", extra: "md:self-end" },
 ];
 
 export function Extras() {
@@ -45,7 +45,7 @@ export function Extras() {
           const image = (
             <Image
               src={ill.src} width={ill.width} height={ill.height} alt={ill.alt} sizes="240px"
-              className={`object-contain object-left ${c.size} ${c.place === "float" ? `mt-6 md:absolute md:mt-0 ${c.pos}` : ""} ${c.extra ?? ""}`}
+              className={`h-[111px] w-[144px] object-contain object-left ${c.size} ${c.place === "float" ? `mt-6 md:absolute md:mt-0 ${c.pos}` : ""} ${c.extra ?? ""}`}
             />
           );
           const text = (
