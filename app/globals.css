@@ -22,7 +22,9 @@ body {
   .t-number-l { font-size: 40px; line-height: 44px; }
 }
 
-h1, h2, h3 { color: var(--ink); margin: 0; }
+@layer base {
+  h1, h2, h3 { color: var(--ink); margin: 0; }
+}
 
 .t-eyebrow { text-transform: lowercase; color: var(--ink-muted); }
 
