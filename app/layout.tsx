@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@/components/Analytics";
+import { CookieBanner } from "@/components/CookieBanner";
 import { BRAND_TITLE } from "@/lib/brand";
 import "./globals.css";
 
@@ -28,7 +30,12 @@ export const viewport: Viewport = { themeColor: "#F3F1EA" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${fraunces.variable} ${geist.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <noscript><style>{".reveal{opacity:1!important;transform:none!important}"}</style></noscript>
+        {children}
+        <Analytics />
+        <CookieBanner />
+      </body>
     </html>
   );
 }
