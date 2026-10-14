@@ -8,7 +8,6 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { Moments } from "@/components/Moments";
 import { Nav } from "@/components/Nav";
 import { Privacy } from "@/components/Privacy";
-import { Survey } from "@/components/Survey";
 
 export default function Home() {
   return (
@@ -21,7 +20,6 @@ export default function Home() {
         <Features />
         <Extras />
         <Privacy />
-        <Survey />
         <Faq />
         <FinalCta />
       </main>

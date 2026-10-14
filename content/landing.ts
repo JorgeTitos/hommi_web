@@ -12,6 +12,9 @@ export const illustrations = {
   casa: { src: "/illustrations/casa-sonriente.png", width: 638, height: 662, alt: "Una casa que sonríe con tres destellos" },
   gato: { src: "/illustrations/gato-documentos.png", width: 346, height: 272, alt: "Un gato dormido sobre una pila de papeles" },
   cocodrilo: { src: "/illustrations/cocodrilo-gastos.png", width: 440, height: 270, alt: "Un cocodrilo con calculadora y facturas" },
+  portatil: { src: "/illustrations/persona-portatil.png", width: 380, height: 240, alt: "Una persona buscando algo en su portátil" },
+  movil: { src: "/illustrations/persona-movil.png", width: 360, height: 245, alt: "Una persona mirando su móvil" },
+  cafe: { src: "/illustrations/persona-cafe.png", width: 331, height: 250, alt: "Una persona tomando un café con calma" },
 } satisfies Record<string, Illustration>;
 
 export const logo = { src: "/brand/hommi-logo.png", width: 763, height: 763 };
@@ -112,15 +115,16 @@ export const features = {
 export const extras = {
   eyebrow: "y además",
   title: "Pensado para que no tengas que pensar en ello.",
+  // Orden = posición en el grid (ver components/Extras.tsx). Nunca dos pasteles iguales juntos.
   items: [
-    { icon: "search", title: "Búsqueda rápida", text: "Escribe lo que buscas y aparece." },
-    { icon: "phone", title: "Desde el móvil", text: "Hommi va contigo, no en un cajón." },
-    { icon: "sparkle", title: "Se ordena solo", text: "Nada de carpetas que mantener." },
-    { icon: "hammer", title: "Historial de reformas", text: "Qué se hizo, cuándo y cuánto costó." },
+    { title: "Se ordena solo", text: "Nada de carpetas que mantener.", color: "cielo", illustration: "gato" },
+    { title: "Desde el móvil", text: "Hommi va contigo, no en un cajón.", color: "mantequilla", illustration: "movil" },
+    { title: "Búsqueda rápida", text: "Escribe lo que buscas y aparece.", color: "rosa", illustration: "portatil" },
     // TODO: confirmar que entra en el MVP
-    { icon: "users", title: "Para tu pareja también", text: "Los dos con la misma información." },
-    { icon: "chat", title: "Sin jerga", text: "Te lo contamos como lo contarías tú." },
-  ] as Array<{ icon: "search" | "phone" | "sparkle" | "hammer" | "users" | "chat"; title: string; text: string }>,
+    { title: "Para tu pareja también", text: "Los dos con la misma información.", color: "melocoton", illustration: "casa" },
+    { title: "Historial de reformas", text: "Qué se hizo, cuándo y cuánto costó.", color: "mantequilla", illustration: "cocodrilo" },
+    { title: "Sin jerga", text: "Te lo contamos como lo contarías tú.", color: "cielo", illustration: "cafe" },
+  ] as Array<{ title: string; text: string; color: PastelColor; illustration: keyof typeof illustrations }>,
 };
 
 // ---------------------------------------------------------------- Privacidad
@@ -136,18 +140,6 @@ export const privacy = {
     // TODO: confirmar — ubicación de los servidores
     "Datos guardados en servidores de la Unión Europea.",
   ],
-};
-
-// ---------------------------------------------------------------- Encuesta
-export const survey = {
-  eyebrow: "lo hemos preguntado",
-  title: "Hablamos con 50 propietarios antes de construir nada.",
-  stats: [
-    { value: "80 %", text: "guarda los papeles de casa en una carpeta física." },
-    { value: "74 %", text: "los ha necesitado para vender." },
-    { value: "66 %", text: "los ha buscado por una avería." },
-  ],
-  note: "Encuesta propia a 50 propietarios en España, septiembre de 2026.",
 };
 
 // ---------------------------------------------------------------- Preguntas
