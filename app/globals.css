@@ -26,6 +26,10 @@ body {
   h1, h2, h3 { color: var(--ink); margin: 0; }
 }
 
+/* Titular del hero: algo más pequeño que display-xl (88px) a petición de diseño. */
+.t-display-xl.t-hero { font-size: 60px; line-height: 64px; }
+@media (max-width: 767px) { .t-display-xl.t-hero { font-size: 42px; line-height: 46px; } }
+
 .t-eyebrow { text-transform: lowercase; color: var(--ink-muted); }
 
 /* Aparición suave al hacer scroll (ver components/Reveal.tsx). */

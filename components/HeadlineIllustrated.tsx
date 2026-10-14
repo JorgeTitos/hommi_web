@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { illustrations } from "@/content/landing";
 
-type Part = string | { illustration: keyof typeof illustrations };
+export type HeadlinePart = string | { br: true } | { illustration: keyof typeof illustrations };
+type Part = HeadlinePart;
 
 /**
  * Titular en serif con ilustraciones entre las palabras, a la altura de la línea (máximo dos).
@@ -15,7 +16,7 @@ export function HeadlineIllustrated({
     if (typeof p === "string") {
       const next = parts[i + 1];
       const words = p.split(" ");
-      const glue = next && typeof next !== "string" ? words.pop() : undefined;
+      const glue = next && typeof next !== "string" && "illustration" in next ? words.pop() : undefined;
       if (words.length) nodes.push(<span key={`t${i}`}>{words.join(" ")} </span>);
       if (glue !== undefined) {
         const ill = illustrations[(next as { illustration: keyof typeof illustrations }).illustration];
@@ -31,6 +32,8 @@ export function HeadlineIllustrated({
         // salto de línea tras cada ilustración (salvo al final), para que el titular se lea en bloques
         if (i + 2 < parts.length) nodes.push(<br key={`b${i}`} />);
       }
+    } else if ("br" in p) {
+      nodes.push(<br key={`br${i}`} />);
     } else if (typeof parts[i - 1] !== "string") {
       // ilustración sin palabra delante (caso raro): se pinta suelta
       const ill = illustrations[p.illustration];
