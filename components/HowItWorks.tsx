@@ -71,7 +71,7 @@ function SearchCard() {
       </div>
       <div className="flex flex-col gap-3">
         {results.map(([t, m, b, c]) => (
-          <div key={t} className="flex items-center gap-3 rounded-[var(--radius-md)] bg-pastel-rosa px-3 py-3">
+          <div key={t} className="flex items-center gap-3 rounded-[var(--radius-md)] bg-paper px-3 py-3">
             <div className="h-10 w-10 shrink-0 rounded-[var(--radius-sm)] bg-paper-deep" />
             <div className="min-w-0 flex-1">
               <p className="m-0 text-[15px] leading-5 font-semibold text-ink">{t}</p>
