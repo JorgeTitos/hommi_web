@@ -9,7 +9,11 @@ type Status = "idle" | "sending" | "success" | "duplicate" | "invalid" | "error"
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /** Campo de lista de espera: un email y un botón. Se usa en el hero y en el CTA final. */
-export function WaitlistInput({ source, inputId, tone = "paper", align = "left" }: { source: "hero" | "final_cta"; inputId?: string; tone?: "paper" | "mantequilla"; align?: "left" | "center" }) {
+export function WaitlistInput({ source, inputId, tone = "paper", align = "left", note = "full" }: {
+  source: "hero" | "final_cta"; inputId?: string; tone?: "paper" | "mantequilla"; align?: "left" | "center";
+  /** "short": solo "Solo para avisarte…" (hero). "full": con el enlace a la política de privacidad (CTA final). */
+  note?: "short" | "full";
+}) {
   const center = align === "center";
   const mutedText = tone === "mantequilla" ? "text-on-mantequilla-soft" : "text-ink-muted";
   const autoId = useId();
@@ -68,8 +72,8 @@ export function WaitlistInput({ source, inputId, tone = "paper", align = "left" 
   const invalid = status === "invalid";
   return (
     <div ref={wrapRef} className={`w-full max-w-[520px] ${center ? "mx-auto" : ""}`}>
-      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-3 sm:flex-row sm:items-start">
-        <div className={`hg-field flex-1 ${invalid ? "hg-field--error" : ""}`}>
+      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-2">
+        <div className={`hg-field w-full sm:w-[340px] sm:flex-none ${invalid ? "hg-field--error" : ""}`}>
           <label htmlFor={id} className="sr-only">{copy.label}</label>
           <input
             id={id}
@@ -90,14 +94,15 @@ export function WaitlistInput({ source, inputId, tone = "paper", align = "left" 
         <div className="sr-only-hp" aria-hidden="true">
           <label>No rellenar<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
         </div>
-        <button type="submit" className="hg-btn sm:h-[52px]" disabled={sending}>
+        <button type="submit" className="hg-btn hg-btn--rect" disabled={sending}>
           {sending ? copy.sending : copy.button}
         </button>
       </form>
       {status === "error" && <p role="alert" className={`mt-3 mb-0 text-[14px] leading-[21px] font-medium text-danger ${center ? "text-center" : ""}`}>{copy.error}</p>}
       {!invalid && <p id={`${id}-help`} className={`t-small mt-3 mb-0 ${mutedText} ${center ? "text-center" : ""}`}>
-        {copy.privacyNote}{" "}
-        <Link href={copy.privacyLink.href} className="underline underline-offset-2 hover:text-ink">{copy.privacyLink.label}</Link>.
+        {note === "short" ? copy.shortNote : (
+          <>{copy.privacyNote}{" "}<Link href={copy.privacyLink.href} className="underline underline-offset-2 hover:text-ink">{copy.privacyLink.label}</Link>.</>
+        )}
       </p>}
     </div>
   );
