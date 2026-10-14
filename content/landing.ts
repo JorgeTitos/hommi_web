@@ -64,7 +64,9 @@ export const hero = {
   eyebrow: "el pasaporte de tu casa",
   // Titular ilustrado: textos e ilustraciones intercalados.
   headline: [
-    "Tu casa lo guarda todo.",
+    "Tu casa lo",
+    { br: true },
+    "guarda todo.",
     { br: true },
     "Tú solo la abres.",
     { illustration: "llave" },
