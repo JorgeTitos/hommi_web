@@ -24,21 +24,20 @@ type Cfg = {
   size: string; // tamaño de la ilustración
   pos?: string; // posición en escritorio (solo "float")
   extra?: string;
-  rotate?: number; // grados, sentido de las agujas del reloj
 };
 const cfg: Cfg[] = [
   { grid: "md:col-start-1 md:row-start-1", place: "float", size: "h-[111px] w-[144px]", pos: "md:right-[11px] md:top-[102px]" },
   { grid: "md:col-start-2 md:col-span-2 md:row-start-1", place: "float", size: "h-[159px] w-[222px]", pos: "md:right-[23px] md:top-[66px]" },
   { grid: "md:col-start-1 md:row-start-2", place: "top", size: "h-[72px] w-[117px]" },
   { grid: "md:col-start-2 md:row-start-2", place: "bottom", size: "h-[72px] w-[114px]" },
-  { grid: "md:col-start-3 md:row-start-2", place: "top", size: "h-[79px] w-[114px]", extra: "self-end", rotate: 1.35 },
+  { grid: "md:col-start-3 md:row-start-2", place: "top", size: "h-[72px] w-[115px]", extra: "self-end" },
 ];
 
 export function Extras() {
   return (
-    <section className="mx-auto max-w-[1200px] px-4 py-24 md:px-16 md:py-32">
+    <section id={extras.id} className="mx-auto max-w-[1200px] px-4 py-24 md:px-16 md:py-32">
       <SectionHeading eyebrow={extras.eyebrow} title={extras.title} className="mb-12" />
-      <div className="grid gap-4 md:grid-cols-3 md:grid-rows-[206px_230px] md:gap-6">
+      <div className="grid gap-4 md:grid-cols-3 md:grid-rows-[206px_260px] md:gap-6">
         {extras.items.map((e, i) => {
           const c = cfg[i];
           const ill = illustrations[e.illustration];
@@ -47,7 +46,6 @@ export function Extras() {
             <Image
               src={ill.src} width={ill.width} height={ill.height} alt={ill.alt} sizes="240px"
               className={`object-contain object-left ${c.size} ${c.place === "float" ? `mt-6 md:absolute md:mt-0 ${c.pos}` : ""} ${c.extra ?? ""}`}
-              style={c.rotate ? { transform: `rotate(${c.rotate}deg)` } : undefined}
             />
           );
           const text = (
@@ -58,7 +56,7 @@ export function Extras() {
           );
           return (
             <Reveal key={e.title} delay={(i % 3) * 70} className={`${c.grid} [&>*]:h-full`}>
-              <article className={`relative flex min-h-[200px] flex-col gap-6 overflow-hidden rounded-[var(--radius-lg)] p-6 md:p-8 ${i === 4 ? "md:pt-6" : ""} ${c.place === "float" ? "" : "justify-between"} ${k.bg}`}>
+              <article className={`relative flex min-h-[200px] flex-col gap-6 overflow-hidden rounded-[var(--radius-lg)] p-6 md:p-8 ${c.place === "float" ? "" : "justify-between"} ${k.bg}`}>
                 {c.place === "top" && image}
                 {text}
                 {c.place !== "top" && image}

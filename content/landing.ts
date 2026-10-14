@@ -41,7 +41,7 @@ export type ScreenKey = keyof typeof screens;
 export const nav = {
   links: [
     { label: "Cómo funciona", href: "#como-funciona" },
-    { label: "Privacidad", href: "#privacidad" },
+    { label: "Beneficios", href: "#beneficios" },
     { label: "Preguntas", href: "#preguntas" },
   ],
   cta: "Unirme a la lista",
@@ -103,6 +103,7 @@ export const how = {
 
 // ---------------------------------------------------------------- Y además
 export const extras = {
+  id: "beneficios",
   eyebrow: "además",
   title: "Pensado para que no tengas que pensar en ello.",
   // Orden de lectura = orden de las tarjetas en el mosaico (ver components/Extras.tsx). Nunca dos pasteles iguales juntos.
