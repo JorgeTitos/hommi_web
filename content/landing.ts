@@ -16,6 +16,8 @@ export const illustrations = {
   cocodrilo: { src: "/illustrations/cocodrilo-gastos.png", width: 440, height: 270, alt: "Un cocodrilo con calculadora y facturas" },
   cocodriloCelebra: { src: "/illustrations/cocodrilo-celebra.png", width: 1128, height: 662, alt: "Un cocodrilo celebra su nueva casa con las llaves en la mano" },
   cocodriloLlaves: { src: "/illustrations/cocodrilo-llaves.png", width: 1158, height: 625, alt: "Un cocodrilo con las llaves de casa y los papeles" },
+  casaMovil: { src: "/illustrations/casa-movil.png", width: 811, height: 631, alt: "Una casa sonriente mirando el móvil" },
+  pareja: { src: "/illustrations/pareja.png", width: 929, height: 579, alt: "Una pareja mirando juntos" },
   portatil: { src: "/illustrations/persona-portatil.png", width: 380, height: 240, alt: "Una persona buscando algo en su portátil" },
   movil: { src: "/illustrations/persona-movil.png", width: 360, height: 245, alt: "Una persona mirando su móvil" },
   cafe: { src: "/illustrations/persona-cafe.png", width: 331, height: 250, alt: "Una persona tomando un café con calma" },
@@ -51,6 +53,7 @@ export const waitlist = {
   placeholder: "tu@email.com",
   button: "Apuntarme",
   sending: "Apuntándote…",
+  shortNote: "Solo para avisarte cuando abramos.",
   privacyNote: "Solo para avisarte cuando abramos. Al apuntarte aceptas la",
   privacyLink: { label: "política de privacidad", href: "/privacidad" },
   success: "Estás dentro. Te escribimos cuando abramos.",
@@ -61,17 +64,14 @@ export const waitlist = {
 
 // ---------------------------------------------------------------- Hero
 export const hero = {
-  eyebrow: "el pasaporte de tu casa",
-  // Titular ilustrado: textos e ilustraciones intercalados.
+  eyebrow: "tu casa en el móvil",
+  // Titular: la segunda línea va en ink-soft y lleva la ilustración al final (inclinada 5,4° en sentido antihorario).
   headline: [
-    "Tu casa lo",
+    "Tu casa cabe en el móvil.",
     { br: true },
-    "guarda todo.",
-    { br: true },
-    "Tú solo la abres.",
-    { illustration: "llave" },
+    { soft: "Y está en orden." },
+    { illustration: "casaMovil", rotate: -5.4, height: "1.125em" },
   ] as HeadlinePart[],
-  // Alternativa por si no cupiera bien: "Tu casa, en orden."
   subtitle:
     "Escrituras, facturas, garantías, gastos y lo que vale tu casa, en un solo sitio. Le haces una foto a un papel y Hommi lo ordena solo.",
   screen: "ficha" as ScreenKey,
@@ -84,7 +84,7 @@ export const moments = {
   title: "Los papeles de la casa siempre hacen falta en el peor momento.",
   cards: [
     { color: "cielo", title: "Cuando vendes.", text: "El comprador, el notario y el banco te piden lo mismo. Lo tienes todo en un enlace.", illustration: "cocodriloCelebra" },
-    { color: "mantequilla", title: "Cuando algo se rompe.", text: "La factura de la caldera y su garantía, en el móvil, mientras el técnico espera.", illustration: "cocodrilo" },
+    { color: "mantequilla", title: "Cuando algo se rompe.", text: "La factura de la caldera y su garantía, en el móvil, así el técnico no espera.", illustration: "cocodrilo" },
     { color: "rosa", title: "Cuando alquilas.", text: "Certificado energético, inventario y recibos, listos para compartir.", illustration: "cocodriloLlaves" },
   ] as Array<{ color: PastelColor; title: string; text: string; illustration: keyof typeof illustrations }>,
 };
@@ -93,7 +93,7 @@ export const moments = {
 export const how = {
   id: "como-funciona",
   eyebrow: "así funciona",
-  title: "Tres pasos. El resto lo hace Hommi.",
+  title: "Tres pasos.\nEl resto lo hace Hommi.",
   steps: [
     { n: "01", title: "Hazle una foto.", text: "O sube un PDF, o reenvía el email de la factura." },
     { n: "02", title: "Hommi lo ordena.", text: "Reconoce qué es, saca las fechas y los importes, y lo guarda donde toca." },
@@ -103,17 +103,16 @@ export const how = {
 
 // ---------------------------------------------------------------- Y además
 export const extras = {
-  eyebrow: "y además",
+  eyebrow: "además",
   title: "Pensado para que no tengas que pensar en ello.",
-  // Orden = posición en el grid (ver components/Extras.tsx). Nunca dos pasteles iguales juntos.
+  // Orden de lectura = orden de las tarjetas en el mosaico (ver components/Extras.tsx). Nunca dos pasteles iguales juntos.
   items: [
     { title: "Se ordena solo", text: "Nada de carpetas que mantener.", color: "cielo", illustration: "gato" },
     { title: "Desde el móvil", text: "Hommi va contigo, no en un cajón.", color: "mantequilla", illustration: "movil" },
+    { title: "Historial de reformas", text: "Qué se hizo, cuándo y cuánto costó.", color: "mantequilla", illustration: "cocodrilo" },
     { title: "Búsqueda rápida", text: "Escribe lo que buscas y aparece.", color: "rosa", illustration: "portatil" },
     // TODO: confirmar que entra en el MVP
-    { title: "Para tu pareja también", text: "Los dos con la misma información.", color: "melocoton", illustration: "casa" },
-    { title: "Historial de reformas", text: "Qué se hizo, cuándo y cuánto costó.", color: "mantequilla", illustration: "cocodrilo" },
-    { title: "Sin jerga", text: "Te lo contamos como lo contarías tú.", color: "cielo", illustration: "cafe" },
+    { title: "Para tu pareja también", text: "Los dos con la misma información.", color: "melocoton", illustration: "pareja" },
   ] as Array<{ title: string; text: string; color: PastelColor; illustration: keyof typeof illustrations }>,
 };
 
@@ -123,7 +122,7 @@ export const privacy = {
   eyebrow: "tus datos",
   title: "Tu casa es tuya. Tus datos, también.",
   // TODO: confirmar con el equipo antes de publicar (no prometemos nada técnico sin confirmar)
-  text: "Te pedimos datos delicados, así que te explicamos siempre para qué. No vendemos tu información ni la usamos para publicidad. Tú decides qué compartes y con quién.",
+  text: "Hommi no venderá tu información ni la usa para publicidad. Tú decides qué compartes y con quién.",
   points: [
     "Cada dato dice para qué lo usamos.",
     "Compartes solo lo que eliges.",
@@ -149,7 +148,7 @@ export const faq = {
 
 // ---------------------------------------------------------------- CTA final
 export const finalCta = {
-  headline: ["Pon tu casa", { illustration: "caracol" }, "en orden."] as HeadlinePart[],
+  headline: ["Pon tu casa", { br: true }, "en orden"] as HeadlinePart[],
   text: "Déjanos tu email y te avisamos cuando abramos.",
 };
 

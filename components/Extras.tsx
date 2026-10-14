@@ -10,40 +10,58 @@ const pastel: Record<PastelColor, { bg: string; title: string; text: string }> =
   melocoton: { bg: "bg-pastel-melocoton", title: "text-on-melocoton", text: "text-on-melocoton-soft" },
 };
 
-// Mosaico de tarjetas de distinto tamaño (escritorio, 3 columnas):
-//   A alta | B ancha      | D alta
-//   A      | C     (col 2)| D
-//   E      | F     (col 2)| D
-// En móvil, todas apiladas.
-const slots = [
-  { span: "md:row-span-2", layout: "tall" },
-  { span: "md:col-span-2", layout: "wide" },
-  { span: "", layout: "small" },
-  { span: "md:row-span-2", layout: "tall" },
-  { span: "", layout: "small" },
-  { span: "", layout: "small" },
-] as const;
-
-// Ilustraciones pequeñas y discretas: arriba a la izquierda; el texto abajo.
-const imgHeight = { tall: "h-[84px] md:h-[100px]", wide: "h-[64px] md:h-[72px]", small: "h-[64px] md:h-[72px]" };
+/*
+ * Mosaico de 5 tarjetas (escritorio, 3 columnas × 2 filas), igual que en Figma:
+ *   Se ordena solo | Desde el móvil (2 columnas)
+ *   Historial      | Búsqueda rápida | Para tu pareja también
+ * Las ilustraciones de las dos tarjetas de arriba van flotando abajo a la derecha y se cortan con el borde.
+ * En móvil todas las tarjetas van apiladas con la ilustración debajo del texto.
+ */
+type Cfg = {
+  grid: string;
+  /** "float": absoluta en escritorio · "top": encima del texto · "bottom": debajo del texto */
+  place: "float" | "top" | "bottom";
+  size: string; // tamaño de la ilustración
+  pos?: string; // posición en escritorio (solo "float")
+  extra?: string;
+  rotate?: number; // grados, sentido de las agujas del reloj
+};
+const cfg: Cfg[] = [
+  { grid: "md:col-start-1 md:row-start-1", place: "float", size: "h-[111px] w-[144px]", pos: "md:right-[11px] md:top-[102px]" },
+  { grid: "md:col-start-2 md:col-span-2 md:row-start-1", place: "float", size: "h-[159px] w-[222px]", pos: "md:right-[23px] md:top-[66px]" },
+  { grid: "md:col-start-1 md:row-start-2", place: "top", size: "h-[72px] w-[117px]" },
+  { grid: "md:col-start-2 md:row-start-2", place: "bottom", size: "h-[72px] w-[114px]" },
+  { grid: "md:col-start-3 md:row-start-2", place: "top", size: "h-[79px] w-[114px]", extra: "self-end", rotate: 1.35 },
+];
 
 export function Extras() {
   return (
     <section className="mx-auto max-w-[1200px] px-4 py-24 md:px-16 md:py-32">
       <SectionHeading eyebrow={extras.eyebrow} title={extras.title} className="mb-12" />
-      <div className="grid auto-rows-[minmax(230px,auto)] gap-4 md:grid-cols-3 md:gap-6">
+      <div className="grid gap-4 md:grid-cols-3 md:grid-rows-[206px_230px] md:gap-6">
         {extras.items.map((e, i) => {
-          const slot = slots[i];
+          const c = cfg[i];
           const ill = illustrations[e.illustration];
           const k = pastel[e.color];
+          const image = (
+            <Image
+              src={ill.src} width={ill.width} height={ill.height} alt={ill.alt} sizes="240px"
+              className={`object-contain object-left ${c.size} ${c.place === "float" ? `mt-6 md:absolute md:mt-0 ${c.pos}` : ""} ${c.extra ?? ""}`}
+              style={c.rotate ? { transform: `rotate(${c.rotate}deg)` } : undefined}
+            />
+          );
+          const text = (
+            <div>
+              <h3 className={`t-title-2 mb-2 mt-0 ${k.title}`}>{e.title}</h3>
+              <p className={`m-0 ${k.text}`}>{e.text}</p>
+            </div>
+          );
           return (
-            <Reveal key={e.title} delay={(i % 3) * 70} className={`${slot.span} [&>*]:h-full`}>
-              <article className={`flex h-full flex-col justify-between gap-8 rounded-[var(--radius-lg)] p-6 md:p-8 ${k.bg}`}>
-                <Image src={ill.src} width={ill.width} height={ill.height} alt={ill.alt} className={`w-auto self-start ${imgHeight[slot.layout]}`} sizes="160px" />
-                <div>
-                  <h3 className={`t-title-2 mb-2 mt-0 ${k.title}`}>{e.title}</h3>
-                  <p className={`m-0 ${k.text}`}>{e.text}</p>
-                </div>
+            <Reveal key={e.title} delay={(i % 3) * 70} className={`${c.grid} [&>*]:h-full`}>
+              <article className={`relative flex min-h-[200px] flex-col gap-6 overflow-hidden rounded-[var(--radius-lg)] p-6 md:p-8 ${i === 4 ? "md:pt-6" : ""} ${c.place === "float" ? "" : "justify-between"} ${k.bg}`}>
+                {c.place === "top" && image}
+                {text}
+                {c.place !== "top" && image}
               </article>
             </Reveal>
           );
