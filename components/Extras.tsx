@@ -15,7 +15,7 @@ const pastel: Record<PastelColor, { bg: string; title: string; text: string }> =
  *   Se ordena solo | Desde el móvil (2 columnas)
  *   Historial      | Búsqueda rápida | Para tu pareja también
  * Las ilustraciones de las dos tarjetas de arriba van flotando abajo a la derecha y se cortan con el borde.
- * En móvil todas las tarjetas van apiladas con la ilustración debajo del texto.
+ * En móvil todas las tarjetas van apiladas, con el mismo alto y ancho, y la ilustración debajo del texto.
  */
 type Cfg = {
   grid: string;
@@ -37,7 +37,7 @@ export function Extras() {
   return (
     <section id={extras.id} className="mx-auto max-w-[1200px] px-4 py-24 md:px-16 md:py-32">
       <SectionHeading eyebrow={extras.eyebrow} title={extras.title} className="mb-12" />
-      <div className="grid gap-4 md:grid-cols-3 md:grid-rows-[206px_260px] md:gap-6">
+      <div className="grid auto-rows-fr gap-4 md:auto-rows-auto md:grid-cols-3 md:grid-rows-[206px_260px] md:gap-6">
         {extras.items.map((e, i) => {
           const c = cfg[i];
           const ill = illustrations[e.illustration];
@@ -56,7 +56,7 @@ export function Extras() {
           );
           return (
             <Reveal key={e.title} delay={(i % 3) * 70} className={`${c.grid} [&>*]:h-full`}>
-              <article className={`relative flex min-h-[200px] flex-col gap-6 overflow-hidden rounded-[var(--radius-lg)] p-6 md:p-8 ${c.place === "float" ? "" : "justify-between"} ${k.bg}`}>
+              <article className={`relative flex min-h-[200px] flex-col gap-6 overflow-hidden rounded-[var(--radius-lg)] p-6 md:p-8 justify-between ${c.place === "float" ? "md:justify-start" : ""} ${k.bg}`}>
                 {c.place === "top" && image}
                 {text}
                 {c.place !== "top" && image}
