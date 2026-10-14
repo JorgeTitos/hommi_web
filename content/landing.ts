@@ -2,6 +2,8 @@
 // Para cambiar un texto o una imagen, edita este archivo; no hace falta tocar los componentes.
 // Las pantallas del iPhone se cambian sustituyendo el archivo de /public/mockups/ (mismo nombre).
 
+import type { HeadlinePart } from "@/components/HeadlineIllustrated";
+
 export type Illustration = { src: string; width: number; height: number; alt: string };
 export type PastelColor = "cielo" | "mantequilla" | "rosa" | "melocoton";
 
@@ -12,6 +14,8 @@ export const illustrations = {
   casa: { src: "/illustrations/casa-sonriente.png", width: 638, height: 662, alt: "Una casa que sonríe con tres destellos" },
   gato: { src: "/illustrations/gato-documentos.png", width: 346, height: 272, alt: "Un gato dormido sobre una pila de papeles" },
   cocodrilo: { src: "/illustrations/cocodrilo-gastos.png", width: 440, height: 270, alt: "Un cocodrilo con calculadora y facturas" },
+  cocodriloCelebra: { src: "/illustrations/cocodrilo-celebra.png", width: 1128, height: 662, alt: "Un cocodrilo celebra su nueva casa con las llaves en la mano" },
+  cocodriloLlaves: { src: "/illustrations/cocodrilo-llaves.png", width: 1158, height: 625, alt: "Un cocodrilo con las llaves de casa y los papeles" },
   portatil: { src: "/illustrations/persona-portatil.png", width: 380, height: 240, alt: "Una persona buscando algo en su portátil" },
   movil: { src: "/illustrations/persona-movil.png", width: 360, height: 245, alt: "Una persona mirando su móvil" },
   cafe: { src: "/illustrations/persona-cafe.png", width: 331, height: 250, alt: "Una persona tomando un café con calma" },
@@ -35,7 +39,6 @@ export type ScreenKey = keyof typeof screens;
 export const nav = {
   links: [
     { label: "Cómo funciona", href: "#como-funciona" },
-    { label: "Qué incluye", href: "#que-incluye" },
     { label: "Privacidad", href: "#privacidad" },
     { label: "Preguntas", href: "#preguntas" },
   ],
@@ -62,10 +65,10 @@ export const hero = {
   // Titular ilustrado: textos e ilustraciones intercalados.
   headline: [
     "Tu casa lo guarda todo.",
-    { illustration: "caracol" },
+    { br: true },
     "Tú solo la abres.",
     { illustration: "llave" },
-  ] as Array<string | { illustration: keyof typeof illustrations }>,
+  ] as HeadlinePart[],
   // Alternativa por si no cupiera bien: "Tu casa, en orden."
   subtitle:
     "Escrituras, facturas, garantías, gastos y lo que vale tu casa, en un solo sitio. Le haces una foto a un papel y Hommi lo ordena solo.",
@@ -78,9 +81,9 @@ export const moments = {
   eyebrow: "cuándo lo vas a agradecer",
   title: "Los papeles de la casa siempre hacen falta en el peor momento.",
   cards: [
-    { color: "cielo", title: "Cuando vendes.", text: "El comprador, el notario y el banco te piden lo mismo. Lo tienes todo en un enlace.", illustration: "casa" },
+    { color: "cielo", title: "Cuando vendes.", text: "El comprador, el notario y el banco te piden lo mismo. Lo tienes todo en un enlace.", illustration: "cocodriloCelebra" },
     { color: "mantequilla", title: "Cuando algo se rompe.", text: "La factura de la caldera y su garantía, en el móvil, mientras el técnico espera.", illustration: "cocodrilo" },
-    { color: "rosa", title: "Cuando alquilas.", text: "Certificado energético, inventario y recibos, listos para compartir.", illustration: "llave" },
+    { color: "rosa", title: "Cuando alquilas.", text: "Certificado energético, inventario y recibos, listos para compartir.", illustration: "cocodriloLlaves" },
   ] as Array<{ color: PastelColor; title: string; text: string; illustration: keyof typeof illustrations }>,
 };
 
@@ -94,21 +97,6 @@ export const how = {
     { n: "02", title: "Hommi lo ordena.", text: "Reconoce qué es, saca las fechas y los importes, y lo guarda donde toca." },
     { n: "03", title: "Lo encuentras en segundos.", text: "Busca «caldera» y ahí está: factura, garantía y manual." },
   ],
-};
-
-// ---------------------------------------------------------------- Qué incluye (features con iPhone)
-export const features = {
-  id: "que-incluye",
-  eyebrow: "qué incluye",
-  title: "Todo lo que es tu casa, en una sola app.",
-  items: [
-    { title: "Documentos y equipos.", text: "Escrituras, catastro, IBI, seguro, hipoteca. Y cada equipo de la casa con su factura, su garantía y su manual.", screen: "documentos" },
-    { title: "Avisos con tiempo.", text: "Te recordamos cuándo vence una garantía, un pago o una revisión. Con calma y antes de que corra prisa.", screen: "avisos" },
-    { title: "Lo que te cuesta tu casa.", text: "Los gastos salen solos de tus recibos y facturas. Sin hojas de cálculo.", screen: "gastos" },
-    // Nunca la palabra «tasación».
-    { title: "Lo que vale tu casa.", text: "Lo que has invertido, una estimación orientativa de su valor y lo que te queda por pagar de hipoteca.", screen: "valor" },
-    { title: "Compártelo cuando lo necesites.", text: "Un enlace o un PDF para el comprador, el inquilino o el técnico. Tú eliges qué se ve.", screen: "compartir" },
-  ] as Array<{ title: string; text: string; screen: ScreenKey }>,
 };
 
 // ---------------------------------------------------------------- Y además
@@ -159,7 +147,7 @@ export const faq = {
 
 // ---------------------------------------------------------------- CTA final
 export const finalCta = {
-  headline: ["Pon tu casa", { illustration: "caracol" }, "en orden."] as Array<string | { illustration: keyof typeof illustrations }>,
+  headline: ["Pon tu casa", { illustration: "caracol" }, "en orden."] as HeadlinePart[],
   text: "Déjanos tu email y te avisamos cuando abramos.",
 };
 
@@ -171,8 +159,7 @@ export const footer = {
       title: "Producto",
       links: [
         { label: "Cómo funciona", href: "#como-funciona" },
-        { label: "Qué incluye", href: "#que-incluye" },
-        { label: "Privacidad", href: "#privacidad" },
+            { label: "Privacidad", href: "#privacidad" },
         { label: "Preguntas", href: "#preguntas" },
       ],
     },

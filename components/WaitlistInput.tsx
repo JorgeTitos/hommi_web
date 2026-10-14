@@ -9,7 +9,8 @@ type Status = "idle" | "sending" | "success" | "duplicate" | "invalid" | "error"
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /** Campo de lista de espera: un email y un botón. Se usa en el hero y en el CTA final. */
-export function WaitlistInput({ source, inputId, tone = "paper" }: { source: "hero" | "final_cta"; inputId?: string; tone?: "paper" | "mantequilla" }) {
+export function WaitlistInput({ source, inputId, tone = "paper", align = "left" }: { source: "hero" | "final_cta"; inputId?: string; tone?: "paper" | "mantequilla"; align?: "left" | "center" }) {
+  const center = align === "center";
   const mutedText = tone === "mantequilla" ? "text-on-mantequilla-soft" : "text-ink-muted";
   const autoId = useId();
   const id = inputId ?? `waitlist-${autoId}`;
@@ -56,7 +57,7 @@ export function WaitlistInput({ source, inputId, tone = "paper" }: { source: "he
   if (status === "success" || status === "duplicate") {
     const ill = illustrations.casa;
     return (
-      <div ref={wrapRef} role="status" className="flex items-center gap-4 rounded-[var(--radius-lg)] bg-card p-4 sm:p-5" style={{ boxShadow: "var(--shadow-card)" }}>
+      <div ref={wrapRef} role="status" className={`flex items-center gap-4 ${center ? "mx-auto max-w-[520px] justify-center" : ""} rounded-[var(--radius-lg)] bg-card p-4 sm:p-5`} style={{ boxShadow: "var(--shadow-card)" }}>
         <Image src={ill.src} width={ill.width} height={ill.height} alt="" className="h-16 w-auto shrink-0" />
         <p className="t-heading m-0 text-ink">{status === "success" ? copy.success : copy.duplicate}</p>
       </div>
@@ -66,7 +67,7 @@ export function WaitlistInput({ source, inputId, tone = "paper" }: { source: "he
   const sending = status === "sending";
   const invalid = status === "invalid";
   return (
-    <div ref={wrapRef} className="w-full max-w-[520px]">
+    <div ref={wrapRef} className={`w-full max-w-[520px] ${center ? "mx-auto" : ""}`}>
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-3 sm:flex-row sm:items-start">
         <div className={`hg-field flex-1 ${invalid ? "hg-field--error" : ""}`}>
           <label htmlFor={id} className="sr-only">{copy.label}</label>
@@ -93,8 +94,8 @@ export function WaitlistInput({ source, inputId, tone = "paper" }: { source: "he
           {sending ? copy.sending : copy.button}
         </button>
       </form>
-      {status === "error" && <p role="alert" className="mt-3 mb-0 text-[14px] leading-[21px] font-medium text-danger">{copy.error}</p>}
-      {!invalid && <p id={`${id}-help`} className={`t-small mt-3 mb-0 ${mutedText}`}>
+      {status === "error" && <p role="alert" className={`mt-3 mb-0 text-[14px] leading-[21px] font-medium text-danger ${center ? "text-center" : ""}`}>{copy.error}</p>}
+      {!invalid && <p id={`${id}-help`} className={`t-small mt-3 mb-0 ${mutedText} ${center ? "text-center" : ""}`}>
         {copy.privacyNote}{" "}
         <Link href={copy.privacyLink.href} className="underline underline-offset-2 hover:text-ink">{copy.privacyLink.label}</Link>.
       </p>}

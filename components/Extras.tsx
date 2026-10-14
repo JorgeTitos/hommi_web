@@ -24,7 +24,8 @@ const slots = [
   { span: "", layout: "small" },
 ] as const;
 
-const imgHeight = { tall: "h-[200px] md:h-[300px]", wide: "h-[140px] md:h-[190px]", small: "h-[110px] md:h-[120px]" };
+// Ilustraciones pequeñas y discretas: arriba a la izquierda; el texto abajo.
+const imgHeight = { tall: "h-[84px] md:h-[100px]", wide: "h-[64px] md:h-[72px]", small: "h-[64px] md:h-[72px]" };
 
 export function Extras() {
   return (
@@ -35,14 +36,11 @@ export function Extras() {
           const slot = slots[i];
           const ill = illustrations[e.illustration];
           const k = pastel[e.color];
-          const wide = slot.layout === "wide";
           return (
             <Reveal key={e.title} delay={(i % 3) * 70} className={`${slot.span} [&>*]:h-full`}>
-              <article className={`flex h-full flex-col gap-6 rounded-[var(--radius-lg)] p-6 md:p-8 ${k.bg} ${wide ? "md:flex-row md:items-center md:gap-10" : ""}`}>
-                <div className={`flex items-center ${slot.layout === "tall" ? "flex-1 justify-center" : wide ? "md:w-[42%] md:justify-center" : ""}`}>
-                  <Image src={ill.src} width={ill.width} height={ill.height} alt={ill.alt} className={`w-auto max-w-full ${imgHeight[slot.layout]}`} sizes="320px" />
-                </div>
-                <div className={wide ? "md:flex-1" : ""}>
+              <article className={`flex h-full flex-col justify-between gap-8 rounded-[var(--radius-lg)] p-6 md:p-8 ${k.bg}`}>
+                <Image src={ill.src} width={ill.width} height={ill.height} alt={ill.alt} className={`w-auto self-start ${imgHeight[slot.layout]}`} sizes="160px" />
+                <div>
                   <h3 className={`t-title-2 mb-2 mt-0 ${k.title}`}>{e.title}</h3>
                   <p className={`m-0 ${k.text}`}>{e.text}</p>
                 </div>
