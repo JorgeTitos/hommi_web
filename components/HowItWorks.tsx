@@ -58,14 +58,14 @@ export function HowItWorks() {
           {how.steps.map((s, i) => {
             const Mini = minis[i];
             return (
-              <Reveal key={s.n} delay={i * 80}>
-                <li className="flex h-full flex-col">
+              <li key={s.n} className="flex flex-col">
+                <Reveal delay={i * 80} className="flex h-full flex-col">
                   <div className="h-[200px]"><Mini /></div>
                   <p className="hg-mono mt-6 mb-2 text-[15px] font-medium text-ink-muted">{s.n}</p>
                   <h3 className="t-title-2 mb-2">{s.title}</h3>
                   <p className="m-0 max-w-[34ch]">{s.text}</p>
-                </li>
-              </Reveal>
+                </Reveal>
+              </li>
             );
           })}
         </ol>

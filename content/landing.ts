@@ -207,5 +207,5 @@ export const cookies = {
   text: "Usamos cookies de medición para saber cuánta gente se apunta y mejorar la página. Tú eliges.",
   accept: "Aceptar",
   reject: "Rechazar",
-  moreLink: { label: "Más información", href: "/cookies" },
+  moreLink: { label: "Política de cookies", href: "/cookies" },
 };
