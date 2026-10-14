@@ -22,8 +22,8 @@ export function Moments() {
           return (
             <Reveal key={c.title} delay={i * 80}>
               <article className={`flex h-full flex-col rounded-[var(--radius-lg)] p-6 md:p-8 ${k.bg}`}>
-                <div className="flex h-[150px] items-end md:h-[180px]">
-                  <Image src={ill.src} width={ill.width} height={ill.height} alt={ill.alt} className="max-h-full w-auto" sizes="260px" />
+                <div className="h-[150px] md:h-[180px]">
+                  <Image src={ill.src} width={ill.width} height={ill.height} alt={ill.alt} className="h-full w-full object-contain object-left-bottom" sizes="360px" />
                 </div>
                 <h3 className={`t-title-2 mt-8 mb-3 ${k.title}`}>{c.title}</h3>
                 <p className={`m-0 ${k.text}`}>{c.text}</p>
