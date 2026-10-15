@@ -1,12 +1,10 @@
-// Envoltorio de PostHog. Mientras no haya consentimiento (o PostHog no esté cargado) no hace nada.
-// La carga real de posthog-js llega en components/Analytics.tsx, solo tras aceptar cookies.
+// Medición desactivada: de momento no se carga ninguna herramienta de analítica ni se usan cookies de medición.
+// Las llamadas a track() se dejan en los componentes por si se vuelve a activar (haría falta consentimiento de cookies).
 type Props = Record<string, string | number | boolean | undefined>;
-type PostHogLike = { capture: (event: string, props?: Props) => void };
 
 export function track(event: string, props?: Props) {
-  if (typeof window === "undefined") return;
-  const ph = (window as unknown as { posthog?: PostHogLike }).posthog;
-  ph?.capture(event, props);
+  void event;
+  void props;
 }
 
 /** UTM de la URL actual (utm_source, utm_medium…). */

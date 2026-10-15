@@ -153,8 +153,6 @@ export const finalCta = {
 // ---------------------------------------------------------------- Footer
 export const footer = {
   descriptor: "Hommi · Tu casa en el móvil",
-  // Como en Figma: la columna Legal (Privacidad, Aviso legal, Cookies) está oculta en el diseño.
-  // Las páginas /privacidad, /aviso-legal y /cookies siguen existiendo.
   columns: [
     {
       title: "Producto",
@@ -171,12 +169,4 @@ export const footer = {
   ],
   copyright: "© 2026 Hommi",
   // TODO: redes sociales (de momento no hay)
-};
-
-// ---------------------------------------------------------------- Cookies
-export const cookies = {
-  text: "Usamos cookies de medición para saber cuánta gente se apunta y mejorar la página. Tú eliges.",
-  accept: "Aceptar",
-  reject: "Rechazar",
-  moreLink: { label: "Política de cookies", href: "/cookies" },
 };
