@@ -87,66 +87,96 @@ function SearchCard() {
 
 const cards = [ShotCard, SortedCard, SearchCard];
 
+// Dónde (en vh, medido desde el inicio del bloque) empieza cada paso al hacer scroll en escritorio.
+const STEP_STARTS = [0, 110, 190, 300];
+
 /**
- * Textos a la izquierda; tarjetas a la derecha, fijas (sticky) en escritorio, que cambian según el paso visible.
+ * Escritorio: el bloque se queda fijo (sticky) mientras haces scroll. A la izquierda se van acumulando los títulos
+ * de los pasos (el paso actual muestra además su texto; los anteriores se quedan solo con el título; el tercero
+ * muestra siempre su texto) y a la derecha cambia la tarjeta.
  * Móvil: cada paso apilado, texto y luego su tarjeta.
  */
 export function HowItWorks() {
   const house = illustrations.casa;
   const [active, setActive] = useState(0);
-  const blocks = useRef<Array<HTMLLIElement | null>>([]);
+  const triggers = useRef<Array<HTMLDivElement | null>>([]);
 
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i)); }),
-      { rootMargin: "-45% 0px -45% 0px" },
+      { rootMargin: "-50% 0px -50% 0px" },
     );
-    blocks.current.forEach((el) => el && io.observe(el));
+    triggers.current.forEach((el) => el && io.observe(el));
     return () => io.disconnect();
   }, []);
 
   return (
-    <section id={how.id} className="mx-auto max-w-[1200px] px-4 py-24 md:px-16 md:py-32">
+    <section id={how.id} className="mx-auto max-w-[1200px] px-4 py-24 md:px-16 md:pb-0 md:pt-32">
       {/* Cabecera con la casita al lado del titular (posición de Figma: 635 px de 1072, a 58 px de la parte superior) */}
-      <div className="relative mb-12 md:mb-20">
+      <div className="relative mb-12 md:mb-8">
         <p className="t-eyebrow mb-4 mt-0">{how.eyebrow}</p>
         <h2 className="t-display-l max-w-[700px]">
           {how.title.split("\n").map((l, i) => <span key={i}>{i > 0 && <br />}{l}</span>)}
         </h2>
         <Image src={house.src} width={house.width} height={house.height} alt="" className="absolute left-[59.2%] top-[58px] hidden h-[100px] w-[96px] object-contain md:block" sizes="96px" />
       </div>
-      <div className="grid gap-12 md:grid-cols-2 md:gap-16">
-        <ol className="m-0 list-none p-0">
-          {how.steps.map((s, i) => {
-            const Card = cards[i];
-            return (
-              <li
-                key={s.n}
-                data-i={i}
-                ref={(el) => { blocks.current[i] = el; }}
-                className="flex flex-col justify-center gap-8 pb-16 md:min-h-[70vh] md:pb-0"
-              >
-                <Reveal>
-                  <p className="hg-mono mt-0 mb-3 text-[15px] font-medium text-ink-muted">{s.n}</p>
-                  <h3 className="t-title-1 mb-4">{s.title}</h3>
-                  <p className="m-0 max-w-[36ch] text-[19px] leading-[30px] text-ink-muted">{s.text}</p>
-                </Reveal>
-                {/* Móvil: la tarjeta va debajo de su texto */}
-                <div className="w-full max-w-[520px] md:hidden"><Card /></div>
-              </li>
-            );
-          })}
-        </ol>
 
-        {/* Escritorio: tarjetas apiladas en el mismo hueco; solo se ve la del paso activo */}
-        <div className="relative hidden md:block">
-          <div className="sticky top-[calc(50vh-230px)] grid">
-            {cards.map((Card, i) => (
-              <div key={i} className={`col-start-1 row-start-1 transition-opacity duration-500 ${i === active ? "opacity-100" : "pointer-events-none opacity-0"}`} aria-hidden={i !== active}>
-                <Card />
-              </div>
-            ))}
+      {/* Móvil: pasos apilados */}
+      <ol className="m-0 flex list-none flex-col gap-16 p-0 md:hidden">
+        {how.steps.map((s, i) => {
+          const Card = cards[i];
+          return (
+            <li key={s.n} className="flex flex-col gap-8">
+              <Reveal>
+                <p className="hg-mono mt-0 mb-3 text-[15px] font-medium text-ink-muted">{s.n}</p>
+                <h3 className="t-title-1 mb-4">{s.title}</h3>
+                <p className="m-0 max-w-[36ch] text-[19px] leading-[30px] text-ink-muted">{s.text}</p>
+              </Reveal>
+              <div className="w-full max-w-[520px]"><Card /></div>
+            </li>
+          );
+        })}
+      </ol>
+
+      {/* Escritorio: bloque largo con un tramo por paso; dentro, el contenido fijo */}
+      <div className="relative hidden md:block" style={{ height: `${STEP_STARTS[3]}svh` }}>
+        {how.steps.map((s, i) => (
+          <div
+            key={s.n}
+            data-i={i}
+            ref={(el) => { triggers.current[i] = el; }}
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0"
+            style={{ top: `${STEP_STARTS[i]}svh`, height: `${STEP_STARTS[i + 1] - STEP_STARTS[i]}svh` }}
+          />
+        ))}
+        <div className="sticky top-16 flex h-[calc(100svh-4rem)] items-center">
+          <div className="grid w-full grid-cols-2 items-center gap-16">
+            <ol className="m-0 flex list-none flex-col gap-8 p-0">
+              {how.steps.map((s, i) => (
+                <li
+                  key={s.n}
+                  aria-hidden={i > active}
+                  className={`transition-[opacity,transform] duration-500 ${i <= active ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
+                >
+                  <p className="hg-mono mt-0 mb-3 text-[15px] font-medium text-ink-muted">{s.n}</p>
+                  <h3 className="t-title-1 m-0">{s.title}</h3>
+                  <div className={`grid transition-[grid-template-rows,opacity] duration-500 ${i === active ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                    <div className="overflow-hidden">
+                      <p className="m-0 max-w-[36ch] pt-4 text-[19px] leading-[30px] text-ink-muted">{s.text}</p>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="grid">
+              {cards.map((Card, i) => (
+                <div key={i} className={`col-start-1 row-start-1 w-full max-w-[504px] justify-self-end transition-opacity duration-500 ${i === active ? "opacity-100" : "pointer-events-none opacity-0"}`} aria-hidden={i !== active}>
+                  <Card />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
