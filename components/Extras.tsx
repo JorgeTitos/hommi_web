@@ -15,7 +15,7 @@ const pastel: Record<PastelColor, { bg: string; title: string; text: string }> =
  *   Se ordena solo | Desde el móvil (2 columnas)
  *   Historial      | Búsqueda rápida | Para tu pareja también
  * Las ilustraciones de las dos tarjetas de arriba van flotando abajo a la derecha y se cortan con el borde.
- * En móvil todas las tarjetas van apiladas, con el mismo alto y ancho, y la ilustración debajo del texto.
+ * En móvil todas las tarjetas van apiladas, con el mismo alto y ancho, y se reordenan para no repetir color seguido (mantequilla ≠ mantequilla).
  */
 type Cfg = {
   grid: string;
@@ -24,14 +24,16 @@ type Cfg = {
   size: string; // tamaño de la ilustración en escritorio (en móvil todas miden como la del gato)
   pos?: string; // posición en escritorio (solo "float")
   extra?: string;
+  /** orden en móvil (en escritorio cada tarjeta tiene su sitio fijo) */
+  order: string;
 };
 const M = "h-[111px] w-[144px]"; // en móvil todas las ilustraciones miden igual
 const cfg: Cfg[] = [
-  { grid: "md:col-start-1 md:row-start-1", place: "float", size: `${M} md:h-[132px] md:w-[185px]`, pos: "md:right-8 md:top-[100px]" },
-  { grid: "md:col-start-2 md:col-span-2 md:row-start-1", place: "float", size: `${M} md:h-[164px] md:w-[190px]`, pos: "md:right-[57px] md:top-[59px]" },
-  { grid: "md:col-start-1 md:row-start-2", place: "top", size: `${M} md:h-[97px] md:w-[97px]` },
-  { grid: "md:col-start-2 md:row-start-2", place: "bottom", size: `${M} md:h-[93px] md:w-[151px]` },
-  { grid: "md:col-start-3 md:row-start-2", place: "top", size: `${M} md:h-[99px] md:w-[140px]`, extra: "md:self-end" },
+  { order: "order-1", grid: "md:col-start-1 md:row-start-1", place: "float", size: `${M} md:h-[132px] md:w-[185px]`, pos: "md:right-8 md:top-[100px]" },
+  { order: "order-2", grid: "md:col-start-2 md:col-span-2 md:row-start-1", place: "float", size: `${M} md:h-[164px] md:w-[190px]`, pos: "md:right-[57px] md:top-[59px]" },
+  { order: "order-4", grid: "md:col-start-1 md:row-start-2", place: "top", size: `${M} md:h-[97px] md:w-[97px]` },
+  { order: "order-3", grid: "md:col-start-2 md:row-start-2", place: "bottom", size: `${M} md:h-[93px] md:w-[151px]` },
+  { order: "order-5", grid: "md:col-start-3 md:row-start-2", place: "top", size: `${M} md:h-[99px] md:w-[140px]`, extra: "md:self-end" },
 ];
 
 export function Extras() {
@@ -56,7 +58,7 @@ export function Extras() {
             </div>
           );
           return (
-            <Reveal key={e.title} delay={(i % 3) * 70} className={`${c.grid} [&>*]:h-full`}>
+            <Reveal key={e.title} delay={(i % 3) * 70} className={`${c.order} md:order-none ${c.grid} [&>*]:h-full`}>
               <article className={`relative flex min-h-[200px] flex-col gap-6 overflow-hidden rounded-[var(--radius-lg)] p-6 md:p-8 ${i === 4 ? "md:pt-6" : ""} justify-between ${c.place === "float" ? "md:justify-start" : ""} ${k.bg}`}>
                 {c.place === "top" && image}
                 {text}

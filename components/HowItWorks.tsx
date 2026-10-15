@@ -68,7 +68,7 @@ function SearchCard({ active }: { active: boolean }) {
   const results: Array<[string, string, string, string]> = [
     ["Factura de la caldera", "factura · 12/03/2024", "En vigor", "hg-badge--ok"],
     ["Garantía de la caldera", "garantía · hasta 12/03/2027", "En vigor", "hg-badge--ok"],
-    ["Manual de la caldera", "manual · PDF", "Sin fecha", "hg-badge--warn"],
+    ["Manual de la caldera", "manual · PDF", "Pendiente de revisión", "hg-badge--warn"],
   ];
   return (
     <div aria-hidden data-active={active} className="how-anim hg-card p-6 md:p-8">

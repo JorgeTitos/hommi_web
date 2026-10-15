@@ -32,7 +32,11 @@ body {
 
 /* Titular del hero: algo más pequeño que display-xl (88px) a petición de diseño. */
 .t-display-xl.t-hero { font-size: clamp(44px, 4.4vw, 64px); line-height: 1.17; }
-@media (max-width: 767px) { .t-display-xl.t-hero { font-size: 42px; line-height: 44px; } }
+/* Móvil: titular en 3 líneas ("Tu casa cabe / en el móvil. / Y está en orden."); el tamaño crece con el ancho de pantalla. */
+@media (max-width: 767px) {
+  .t-display-xl.t-hero { font-size: 9.9vw; }
+  .t-eyebrow.t-eyebrow-hero { font-size: 13px; line-height: 18px; letter-spacing: 0.18em; }
+}
 
 .t-eyebrow { text-transform: uppercase; color: var(--ink-muted); }
 

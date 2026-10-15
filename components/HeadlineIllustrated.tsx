@@ -5,6 +5,7 @@ export type HeadlinePart =
   | string
   | { soft: string } // texto en ink-soft (segunda línea del hero)
   | { br: true }
+  | { brMobile: true } // salto de línea solo en móvil
   | { illustration: keyof typeof illustrations; rotate?: number; height?: string };
 
 /**
@@ -20,6 +21,7 @@ export function HeadlineIllustrated({
     const next = parts[i + 1];
     const nextIll = next && typeof next !== "string" && "illustration" in next ? next : undefined;
     if (typeof p !== "string" && "br" in p) { nodes.push(<br key={`br${i}`} />); return; }
+    if (typeof p !== "string" && "brMobile" in p) { nodes.push(<br key={`bm${i}`} className="md:hidden" />); return; }
     if (typeof p !== "string" && "illustration" in p) {
       // ilustración sin palabra delante (caso raro): se pinta suelta
       if (typeof parts[i - 1] === "string" || (parts[i - 1] && "soft" in (parts[i - 1] as object))) return;
