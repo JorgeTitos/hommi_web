@@ -1,77 +1,83 @@
 "use client";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { how, illustrations } from "@/content/landing";
+import { how } from "@/content/landing";
 import { Reveal } from "./Reveal";
 
 /*
- * Cada paso es una fila horizontal (texto a un lado, tarjeta visual al otro) y las filas van una debajo de otra.
- * Las tarjetas visuales son ejemplos hechos con componentes del design system (Badge, DocumentRow, Field).
+ * Las tarjetas visuales son ejemplos hechos con componentes del design system (Badge, DocumentRow, Field)
+ * y se animan solo cuando están activas (ver styles/how-animations.css).
  * TODO: sustituir por capturas reales cuando haya producto.
  */
-function ShotCard() {
-  // Paso 1: añadir un papel
+function ShotCard({ active }: { active: boolean }) {
+  // Paso 1: añadir un papel. El papel entra, un escáner lo recorre y los chips van rotando.
   return (
-    <div aria-hidden className="hg-card p-6 md:p-8">
+    <div aria-hidden data-active={active} className="how-anim hg-card p-6 md:p-8">
       <p className="t-heading mt-0 mb-5 text-ink">Añadir a Hommi</p>
-      <div className="mb-6 flex h-[190px] items-center justify-center rounded-[var(--radius-md)] bg-pastel-mantequilla">
-        <div className="w-[140px] rotate-3 rounded-[var(--radius-sm)] bg-card p-4">
-          <div className="mb-3 h-2 w-16 rounded-full bg-line" />
-          {[100, 82, 92, 58].map((w, i) => <div key={i} className="mb-2 h-2 rounded-full bg-paper-deep" style={{ width: `${w}%` }} />)}
-          <div className="hg-mono mt-3 text-[15px] font-medium text-ink">1.240 €</div>
+      <div className="relative mb-6 flex h-[190px] items-center justify-center overflow-hidden rounded-[var(--radius-md)] bg-pastel-mantequilla">
+        <div className="a-paper">
+          <div className="a-bob">
+            <div className="w-[140px] rotate-3 rounded-[var(--radius-sm)] bg-card p-4">
+              <div className="mb-3 h-2 w-16 rounded-full bg-line" />
+              {[100, 82, 92, 58].map((w, i) => <div key={i} className="mb-2 h-2 rounded-full bg-paper-deep" style={{ width: `${w}%` }} />)}
+              <div className="hg-mono mt-3 text-[15px] font-medium text-ink">1.240 €</div>
+            </div>
+          </div>
         </div>
+        <div className="a-scan" />
+        <div className="a-flash" />
       </div>
       <div className="flex flex-wrap gap-2">
-        {["Hacer una foto", "Subir un PDF", "Reenviar un email"].map((c, i) => (
-          <span key={c} className={`rounded-full px-4 py-2 text-[14px] font-medium ${i === 0 ? "bg-ink text-on-ink" : "border border-line-strong text-ink-soft"}`}>{c}</span>
-        ))}
+        <span className="a-chip-1 rounded-full border border-ink bg-ink px-4 py-2 text-[14px] leading-[21px] text-on-ink">Hacer una foto</span>
+        <span className="a-chip-2 rounded-full border border-line-strong px-4 py-2 text-[14px] leading-[21px] text-ink-soft">Subir un PDF</span>
+        <span className="a-chip-3 rounded-full border border-line-strong px-4 py-2 text-[14px] leading-[21px] text-ink-soft">Reenviar un email</span>
       </div>
     </div>
   );
 }
 
-function SortedCard() {
-  // Paso 2: Hommi lo lee y lo guarda
+function SortedCard({ active }: { active: boolean }) {
+  // Paso 2: Hommi lo lee y lo guarda; los datos aparecen uno a uno.
   const rows: Array<[string, string, boolean]> = [
     ["Qué es", "Factura de caldera", false],
     ["Fecha", "12/03/2024", true],
     ["Importe", "1.240 €", true],
     ["Garantía hasta", "12/03/2027", true],
   ];
+  const row = (i: number) => ({ "--i": i } as React.CSSProperties);
   return (
-    <div aria-hidden className="hg-card p-6 md:p-8">
-      <div className="mb-5 flex items-center justify-between gap-3">
+    <div aria-hidden data-active={active} className="how-anim hg-card p-6 md:p-8">
+      <div className="a-row mb-5 flex items-center justify-between gap-3" style={row(0)}>
         <p className="t-heading m-0 text-ink">Factura caldera.pdf</p>
-        <span className="hg-badge hg-badge--ok">En vigor</span>
+        <span className="a-pop hg-badge hg-badge--ok">En vigor</span>
       </div>
       <dl className="m-0 divide-y divide-line">
-        {rows.map(([k, v, mono]) => (
-          <div key={k} className="flex items-baseline justify-between gap-4 py-3">
+        {rows.map(([k, v, mono], i) => (
+          <div key={k} className="a-row flex items-baseline justify-between gap-4 py-3" style={row(i + 1)}>
             <dt className="text-[14px] text-ink-muted">{k}</dt>
             <dd className={`m-0 text-[15px] text-ink ${mono ? "hg-mono font-medium" : "font-medium"}`}>{v}</dd>
           </div>
         ))}
       </dl>
-      <p className="t-small m-0 rounded-[var(--radius-sm)] bg-pastel-cielo px-3 py-2 text-ink-soft">Guardado en Equipos › Caldera</p>
+      <p className="a-row t-small m-0 mt-5 rounded-[var(--radius-sm)] bg-pastel-cielo px-3 py-2 text-ink-soft" style={row(5)}>Guardado en Equipos › Caldera</p>
     </div>
   );
 }
 
-function SearchCard() {
-  // Paso 3: búsqueda
+function SearchCard({ active }: { active: boolean }) {
+  // Paso 3: se escribe «caldera» y van apareciendo los resultados.
   const results: Array<[string, string, string, string]> = [
     ["Factura de la caldera", "factura · 12/03/2024", "En vigor", "hg-badge--ok"],
     ["Garantía de la caldera", "garantía · hasta 12/03/2027", "En vigor", "hg-badge--ok"],
     ["Manual de la caldera", "manual · PDF", "Sin fecha", "hg-badge--warn"],
   ];
   return (
-    <div aria-hidden className="hg-card p-6 md:p-8">
+    <div aria-hidden data-active={active} className="how-anim hg-card p-6 md:p-8">
       <div className="mb-5 flex h-[52px] items-center rounded-[var(--radius-md)] border-[length:var(--stroke-control)] border-line-strong px-4 text-[16px] text-ink">
-        caldera<span className="ml-0.5 h-5 w-px bg-ink" />
+        <span className="a-type">caldera</span><span className="a-cursor ml-0.5 h-5 w-px bg-ink" />
       </div>
       <div className="flex flex-col gap-3">
-        {results.map(([t, m, b, c]) => (
-          <div key={t} className="flex items-center gap-3 rounded-[var(--radius-md)] bg-paper px-3 py-3">
+        {results.map(([t, m, b, c], i) => (
+          <div key={t} className={`a-res-${i + 1} flex items-center gap-3 rounded-[var(--radius-md)] bg-paper px-3 py-3`}>
             <div className="h-10 w-10 shrink-0 rounded-[var(--radius-sm)] bg-paper-deep" />
             <div className="min-w-0 flex-1">
               <p className="m-0 text-[15px] leading-5 font-semibold text-ink">{t}</p>
@@ -87,6 +93,20 @@ function SearchCard() {
 
 const cards = [ShotCard, SortedCard, SearchCard];
 
+/** En móvil la tarjeta solo se anima mientras está en pantalla. */
+function InView({ children }: { children: (active: boolean) => React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting), { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <div ref={ref} className="w-full max-w-[520px]">{children(on)}</div>;
+}
+
 // Dónde (en vh, medido desde el inicio del bloque) empieza cada paso al hacer scroll en escritorio.
 const STEP_STARTS = [0, 110, 190, 300];
 
@@ -97,7 +117,6 @@ const STEP_STARTS = [0, 110, 190, 300];
  * Móvil: cada paso apilado, texto y luego su tarjeta.
  */
 export function HowItWorks() {
-  const house = illustrations.casa;
   const [active, setActive] = useState(0);
   const triggers = useRef<Array<HTMLDivElement | null>>([]);
 
@@ -113,13 +132,11 @@ export function HowItWorks() {
 
   return (
     <section id={how.id} className="mx-auto max-w-[1200px] px-4 py-24 md:px-16 md:pb-0 md:pt-32">
-      {/* Cabecera con la casita al lado del titular (posición de Figma: 635 px de 1072, a 58 px de la parte superior) */}
-      <div className="relative mb-12 md:mb-8">
+      <div className="mb-12 md:mb-8">
         <p className="t-eyebrow mb-4 mt-0">{how.eyebrow}</p>
         <h2 className="t-display-l max-w-[700px]">
           {how.title.split("\n").map((l, i) => <span key={i}>{i > 0 && <br />}{l}</span>)}
         </h2>
-        <Image src={house.src} width={house.width} height={house.height} alt="" className="absolute left-[59.2%] top-[58px] hidden h-[100px] w-[96px] object-contain md:block" sizes="96px" />
       </div>
 
       {/* Móvil: pasos apilados */}
@@ -133,7 +150,7 @@ export function HowItWorks() {
                 <h3 className="t-title-1 mb-4">{s.title}</h3>
                 <p className="m-0 max-w-[36ch] text-[19px] leading-[30px] text-ink-muted">{s.text}</p>
               </Reveal>
-              <div className="w-full max-w-[520px]"><Card /></div>
+              <InView>{(on) => <Card active={on} />}</InView>
             </li>
           );
         })}
@@ -173,7 +190,7 @@ export function HowItWorks() {
             <div className="grid">
               {cards.map((Card, i) => (
                 <div key={i} className={`col-start-1 row-start-1 w-full max-w-[504px] justify-self-end transition-opacity duration-500 ${i === active ? "opacity-100" : "pointer-events-none opacity-0"}`} aria-hidden={i !== active}>
-                  <Card />
+                  <Card active={i === active} />
                 </div>
               ))}
             </div>
