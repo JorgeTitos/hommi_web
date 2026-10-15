@@ -11,7 +11,7 @@ export function Hero() {
       <div className="grid items-center gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,0.62fr)] md:gap-0 lg:grid-cols-[minmax(0,1fr)_408px]">
         <div className="flex flex-col gap-4">
           <p className="t-eyebrow m-0">{hero.eyebrow}</p>
-          <HeadlineIllustrated as="h1" parts={hero.headline} className="t-display-xl t-hero" imgHeight="1.125em" priority />
+          <HeadlineIllustrated as="h1" parts={hero.headline} className="t-display-xl t-hero" imgHeight="1.48em" priority />
           <p className="m-0 max-w-[560px] text-[19px] leading-[30px] text-ink-muted">{hero.subtitle}</p>
           <WaitlistInput source="hero" inputId={HERO_INPUT_ID} note={waitlist.heroNote} />
         </div>

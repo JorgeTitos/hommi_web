@@ -40,7 +40,7 @@ export function HeadlineIllustrated({
           {glue}{" "}
           <Image
             src={ill.src} width={ill.width} height={ill.height} alt="" priority={priority} sizes="(max-width: 767px) 120px, 220px"
-            style={{ display: "inline-block", height: nextIll.height ?? imgHeight, width: "auto", verticalAlign: "-0.2em", transform: nextIll.rotate ? `rotate(${nextIll.rotate}deg)` : undefined }}
+            style={{ display: "inline-block", height: nextIll.height ?? imgHeight, width: "auto", verticalAlign: "-0.2em", margin: "-0.3em 0", transform: nextIll.rotate ? `rotate(${nextIll.rotate}deg)` : undefined }}
           />
         </span>,
       );

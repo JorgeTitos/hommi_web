@@ -1,16 +1,13 @@
-import Image from "next/image";
-import { faq, illustrations } from "@/content/landing";
+import { faq } from "@/content/landing";
 import { SectionHeading } from "./SectionHeading";
 
 /** Preguntas numeradas con <details>/<summary> (accesible con teclado). Todas abiertas al cargar; se pueden cerrar con el "+". */
 export function Faq() {
-  const ill = illustrations.gato;
   return (
     <section id={faq.id} className="mx-auto max-w-[1200px] px-4 py-24 md:px-16 md:py-32">
       <div className="grid gap-12 md:grid-cols-[1fr_1.6fr] md:gap-16">
         <div>
           <SectionHeading eyebrow={faq.eyebrow} title={faq.title} />
-          <Image src={ill.src} width={ill.width} height={ill.height} alt={ill.alt} className="mt-10 hidden h-auto w-[220px] md:block" sizes="220px" />
         </div>
         <div className="border-t border-line">
           {faq.items.map((it, i) => (

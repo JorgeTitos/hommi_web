@@ -9,18 +9,15 @@ export type PastelColor = "cielo" | "mantequilla" | "rosa" | "melocoton";
 
 // ---------------------------------------------------------------- Ilustraciones
 export const illustrations = {
-  caracol: { src: "/illustrations/caracol-casa.png", width: 768, height: 527, alt: "Un caracol que lleva su casa a cuestas" },
-  llave: { src: "/illustrations/llave-casa.png", width: 731, height: 454, alt: "Una casa sonriente con su llave" },
-  casa: { src: "/illustrations/casa-sonriente.png", width: 638, height: 662, alt: "Una casa que sonríe con tres destellos" },
-  gato: { src: "/illustrations/gato-documentos.png", width: 346, height: 272, alt: "Un gato dormido sobre una pila de papeles" },
-  cocodrilo: { src: "/illustrations/cocodrilo-gastos.png", width: 440, height: 270, alt: "Un cocodrilo con calculadora y facturas" },
-  cocodriloCelebra: { src: "/illustrations/cocodrilo-celebra.png", width: 1128, height: 662, alt: "Un cocodrilo celebra su nueva casa con las llaves en la mano" },
-  cocodriloLlaves: { src: "/illustrations/cocodrilo-llaves.png", width: 1158, height: 625, alt: "Un cocodrilo con las llaves de casa y los papeles" },
-  casaMovil: { src: "/illustrations/casa-movil.png", width: 811, height: 631, alt: "Una casa sonriente mirando el móvil" },
-  pareja: { src: "/illustrations/pareja.png", width: 929, height: 579, alt: "Una pareja mirando juntos" },
-  portatil: { src: "/illustrations/persona-portatil.png", width: 380, height: 240, alt: "Una persona buscando algo en su portátil" },
-  movil: { src: "/illustrations/persona-movil.png", width: 360, height: 245, alt: "Una persona mirando su móvil" },
-  cafe: { src: "/illustrations/persona-cafe.png", width: 331, height: 250, alt: "Una persona tomando un café con calma" },
+  perroAgobiado: { src: "/illustrations/perro-agobiado.png", width: 439, height: 421, alt: "Un perro agobiado entre facturas y una calculadora" },
+  perroAlquilando: { src: "/illustrations/perro-alquilando.png", width: 486, height: 375, alt: "Un perro con las llaves junto a una casa" },
+  perroMovil: { src: "/illustrations/perro-movil.png", width: 453, height: 348, alt: "Un perro señalando una casa en la pantalla del móvil" },
+  perroVenta: { src: "/illustrations/perro-venta.png", width: 540, height: 360, alt: "Un perro feliz saludando junto a su casa" },
+  perroPareja: { src: "/illustrations/perro-pareja.png", width: 524, height: 344, alt: "Una pareja de perros contentos" },
+  perroTranquilo: { src: "/illustrations/perro-tranquilo.png", width: 479, height: 422, alt: "Un perro tranquilo sentado" },
+  perroPortatil: { src: "/illustrations/perro-portatil.png", width: 638, height: 378, alt: "Un perro buscando algo en su portátil" },
+  perroLlaves: { src: "/illustrations/perro-llaves.png", width: 545, height: 410, alt: "Un perro feliz con un llavero en forma de casa" },
+  perroDescansando: { src: "/illustrations/perro-descansando.png", width: 581, height: 399, alt: "Un perro durmiendo en su cama" },
 } satisfies Record<string, Illustration>;
 
 export const logo = { src: "/brand/hommi-logo.png", width: 763, height: 763 };
@@ -64,12 +61,12 @@ export const waitlist = {
 // ---------------------------------------------------------------- Hero
 export const hero = {
   eyebrow: "lista de espera abierta",
-  // Titular: la segunda línea va en ink-soft y lleva la ilustración al final (inclinada 5,4° en sentido antihorario).
+  // Titular: la segunda línea va en ink-soft y lleva la ilustración al final.
   headline: [
     "Tu casa cabe en el móvil.",
     { br: true },
     { soft: "Y está en orden." },
-    { illustration: "casaMovil", rotate: -5.4, height: "1.125em" },
+    { illustration: "perroMovil", height: "1.48em" },
   ] as HeadlinePart[],
   subtitle:
     "Escrituras, facturas, garantías, gastos y mucho más en un solo sitio. Le haces una foto a un papel y Hommi lo ordena solo.",
@@ -81,10 +78,10 @@ export const moments = {
   eyebrow: "cuándo lo vas a agradecer",
   title: "Los papeles de tu casa siempre hacen falta en el peor momento.",
   cards: [
-    { color: "cielo", title: "Cuando vendes.", text: "El comprador, el notario y el banco te piden lo mismo. Lo tienes todo en un enlace.", illustration: "cocodriloCelebra" },
-    { color: "mantequilla", title: "Cuando algo se rompe.", text: "La factura de la caldera y su garantía, en el móvil, así el técnico no espera.", illustration: "cocodrilo" },
-    { color: "rosa", title: "Cuando alquilas.", text: "Certificado energético, inventario y recibos, listos para compartir.", illustration: "cocodriloLlaves" },
-  ] as Array<{ color: PastelColor; title: string; text: string; illustration: keyof typeof illustrations }>,
+    { color: "cielo", title: "Cuando vendes.", text: "El comprador, el notario y el banco te piden lo mismo. Lo tienes todo en un enlace.", illustration: "perroAlquilando", size: [151, 129] },
+    { color: "mantequilla", title: "Cuando algo se rompe.", text: "La factura de la caldera y su garantía, en el móvil, así el técnico no espera.", illustration: "perroAgobiado", size: [135, 135] },
+    { color: "rosa", title: "Cuando alquilas.", text: "Certificado energético, inventario y recibos, listos para compartir.", illustration: "perroVenta", size: [168, 122] },
+  ] as Array<{ color: PastelColor; title: string; text: string; illustration: keyof typeof illustrations; size: [number, number] }>,
 };
 
 // ---------------------------------------------------------------- Cómo funciona
@@ -106,12 +103,12 @@ export const extras = {
   title: "Pensado para que no tengas que preocuparte por ello.",
   // Orden de lectura = orden de las tarjetas en el mosaico (ver components/Extras.tsx). Nunca dos pasteles iguales juntos.
   items: [
-    { title: "Se ordena solo", text: "Nada de carpetas que mantener.", color: "cielo", illustration: "gato" },
-    { title: "Desde el móvil", text: "Hommi va contigo, no en un cajón.", color: "mantequilla", illustration: "movil" },
-    { title: "Historial de reformas", text: "Qué se hizo, cuándo y cuánto costó.", color: "mantequilla", illustration: "cocodrilo" },
-    { title: "Búsqueda rápida", text: "Escribe lo que necesites y aparece.", color: "rosa", illustration: "portatil" },
+    { title: "Se ordena solo", text: "Nada de carpetas que mantener.", color: "cielo", illustration: "perroDescansando" },
+    { title: "Desde el móvil", text: "Hommi va contigo, no en un cajón.", color: "mantequilla", illustration: "perroMovil" },
+    { title: "Historial de reformas", text: "Qué se hizo, cuándo y cuánto costó.", color: "mantequilla", illustration: "perroAgobiado" },
+    { title: "Búsqueda rápida", text: "Escribe lo que necesites y aparece.", color: "rosa", illustration: "perroPortatil" },
     // TODO: confirmar que entra en el MVP
-    { title: "Tu hogar compartido", text: "Con tu pareja o inquilino.", color: "melocoton", illustration: "pareja" },
+    { title: "Tu hogar compartido", text: "Con tu pareja o inquilino.", color: "melocoton", illustration: "perroPareja" },
   ] as Array<{ title: string; text: string; color: PastelColor; illustration: keyof typeof illustrations }>,
 };
 

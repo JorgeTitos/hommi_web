@@ -58,7 +58,7 @@ export function WaitlistInput({ source, inputId, tone = "paper", align = "left",
   }
 
   if (status === "success" || status === "duplicate") {
-    const ill = illustrations.casa;
+    const ill = illustrations.perroVenta;
     return (
       <div ref={wrapRef} role="status" className={`flex items-center gap-4 ${center ? "mx-auto max-w-[520px] justify-center" : ""} rounded-[var(--radius-lg)] bg-card p-4 sm:p-5`} style={{ boxShadow: "var(--shadow-card)" }}>
         <Image src={ill.src} width={ill.width} height={ill.height} alt="" className="h-16 w-auto shrink-0" />

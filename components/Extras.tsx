@@ -25,12 +25,13 @@ type Cfg = {
   pos?: string; // posición en escritorio (solo "float")
   extra?: string;
 };
+const M = "h-[111px] w-[144px]"; // en móvil todas las ilustraciones miden igual
 const cfg: Cfg[] = [
-  { grid: "md:col-start-1 md:row-start-1", place: "float", size: "md:h-[111px] md:w-[144px]", pos: "md:right-[11px] md:top-[102px]" },
-  { grid: "md:col-start-2 md:col-span-2 md:row-start-1", place: "float", size: "md:h-[159px] md:w-[222px]", pos: "md:right-[23px] md:top-[66px]" },
-  { grid: "md:col-start-1 md:row-start-2", place: "top", size: "md:h-[72px] md:w-[117px]" },
-  { grid: "md:col-start-2 md:row-start-2", place: "bottom", size: "md:h-[72px] md:w-[114px]" },
-  { grid: "md:col-start-3 md:row-start-2", place: "top", size: "md:h-[72px] md:w-[115px]", extra: "md:self-end" },
+  { grid: "md:col-start-1 md:row-start-1", place: "float", size: `${M} md:h-[132px] md:w-[185px]`, pos: "md:right-8 md:top-[100px]" },
+  { grid: "md:col-start-2 md:col-span-2 md:row-start-1", place: "float", size: `${M} md:h-[164px] md:w-[190px]`, pos: "md:right-[57px] md:top-[59px]" },
+  { grid: "md:col-start-1 md:row-start-2", place: "top", size: `${M} md:h-[97px] md:w-[97px]` },
+  { grid: "md:col-start-2 md:row-start-2", place: "bottom", size: `${M} md:h-[93px] md:w-[151px]` },
+  { grid: "md:col-start-3 md:row-start-2", place: "top", size: `${M} md:h-[99px] md:w-[140px]`, extra: "md:self-end" },
 ];
 
 export function Extras() {
@@ -45,7 +46,7 @@ export function Extras() {
           const image = (
             <Image
               src={ill.src} width={ill.width} height={ill.height} alt={ill.alt} sizes="240px"
-              className={`h-[111px] w-[144px] object-contain object-left ${c.size} ${c.place === "float" ? `mt-6 md:absolute md:mt-0 ${c.pos}` : ""} ${c.extra ?? ""}`}
+              className={`object-contain object-left ${c.size} ${c.place === "float" ? `mt-6 md:absolute md:mt-0 ${c.pos}` : ""} ${c.extra ?? ""}`}
             />
           );
           const text = (
@@ -56,7 +57,7 @@ export function Extras() {
           );
           return (
             <Reveal key={e.title} delay={(i % 3) * 70} className={`${c.grid} [&>*]:h-full`}>
-              <article className={`relative flex min-h-[200px] flex-col gap-6 overflow-hidden rounded-[var(--radius-lg)] p-6 md:p-8 justify-between ${c.place === "float" ? "md:justify-start" : ""} ${k.bg}`}>
+              <article className={`relative flex min-h-[200px] flex-col gap-6 overflow-hidden rounded-[var(--radius-lg)] p-6 md:p-8 ${i === 4 ? "md:pt-6" : ""} justify-between ${c.place === "float" ? "md:justify-start" : ""} ${k.bg}`}>
                 {c.place === "top" && image}
                 {text}
                 {c.place !== "top" && image}

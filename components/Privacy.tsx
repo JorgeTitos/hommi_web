@@ -3,7 +3,7 @@ import { illustrations, privacy } from "@/content/landing";
 import { Reveal } from "./Reveal";
 
 export function Privacy() {
-  const ill = illustrations.llave;
+  const ill = illustrations.perroLlaves;
   return (
     <section id={privacy.id} className="mx-auto max-w-[1200px] px-4 py-24 md:px-16 md:py-32">
       <Reveal>
@@ -21,11 +21,10 @@ export function Privacy() {
               ))}
             </ul>
           </div>
-          {/* Ilustración grande a la derecha, inclinada 2,9° (posición de Figma: a 56 px del borde derecho, 198 px desde arriba) */}
+          {/* Ilustración a la derecha, centrada en vertical (352 × 266, a 64 px del borde derecho, como en Figma) */}
           <Image
-            src={ill.src} width={ill.width} height={ill.height} alt={ill.alt} sizes="331px"
-            className="mx-auto mt-10 h-auto w-full max-w-[331px] md:absolute md:right-[56px] md:top-[198px] md:mx-0 md:mt-0 md:h-[310px] md:w-[331px] md:max-w-none md:object-contain"
-            style={{ transform: "rotate(2.9deg)" }}
+            src={ill.src} width={ill.width} height={ill.height} alt={ill.alt} sizes="352px"
+            className="mx-auto mt-10 h-auto w-full max-w-[352px] md:absolute md:right-16 md:top-1/2 md:mx-0 md:mt-0 md:h-[266px] md:w-[352px] md:max-w-none md:-translate-y-1/2 md:object-contain"
           />
         </div>
       </Reveal>
