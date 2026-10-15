@@ -1,6 +1,5 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { illustrations, waitlist as copy } from "@/content/landing";
 import { getUtm, track } from "@/lib/analytics";
@@ -9,10 +8,10 @@ type Status = "idle" | "sending" | "success" | "duplicate" | "invalid" | "error"
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /** Campo de lista de espera: un email y un botón. Se usa en el hero y en el CTA final. */
-export function WaitlistInput({ source, inputId, tone = "paper", align = "left", note = "full" }: {
+export function WaitlistInput({ source, inputId, tone = "paper", align = "left", note }: {
   source: "hero" | "final_cta"; inputId?: string; tone?: "paper" | "mantequilla"; align?: "left" | "center";
-  /** "short": solo "Solo para avisarte…" (hero). "full": con el enlace a la política de privacidad (CTA final). */
-  note?: "short" | "full";
+  /** Nota bajo el campo (cambia entre el hero y el CTA final). */
+  note?: string;
 }) {
   const center = align === "center";
   const mutedText = tone === "mantequilla" ? "text-on-mantequilla-soft" : "text-ink-muted";
@@ -99,11 +98,7 @@ export function WaitlistInput({ source, inputId, tone = "paper", align = "left",
         </button>
       </form>
       {status === "error" && <p role="alert" className={`mt-3 mb-0 text-[14px] leading-[21px] font-medium text-danger ${center ? "text-center" : ""}`}>{copy.error}</p>}
-      {!invalid && <p id={`${id}-help`} className={`t-small mt-3 mb-0 ${mutedText} ${center ? "text-center" : ""}`}>
-        {note === "short" ? copy.shortNote : (
-          <>{copy.privacyNote}{" "}<Link href={copy.privacyLink.href} className="underline underline-offset-2 hover:text-ink">{copy.privacyLink.label}</Link>.</>
-        )}
-      </p>}
+      {!invalid && note && <p id={`${id}-help`} className={`t-small mt-3 mb-0 ${mutedText} ${center ? "text-center" : ""}`}>{note}</p>}
     </div>
   );
 }

@@ -53,9 +53,8 @@ export const waitlist = {
   placeholder: "tu@email.com",
   button: "Apuntarme",
   sending: "Apuntándote…",
-  shortNote: "Solo para avisarte cuando abramos.",
-  privacyNote: "Solo para avisarte cuando abramos. Al apuntarte aceptas la",
-  privacyLink: { label: "política de privacidad", href: "/privacidad" },
+  heroNote: "Te avisaremos cuando abramos.",
+  ctaNote: "Solo para avisarte cuando abramos.",
   success: "Estás dentro. Te escribimos cuando abramos.",
   duplicate: "Ya estabas en la lista. Te avisaremos igual.",
   invalid: "Revisa el email, parece que falta algo.",
@@ -64,7 +63,7 @@ export const waitlist = {
 
 // ---------------------------------------------------------------- Hero
 export const hero = {
-  eyebrow: "tu casa en el móvil",
+  eyebrow: "lista de espera abierta",
   // Titular: la segunda línea va en ink-soft y lleva la ilustración al final (inclinada 5,4° en sentido antihorario).
   headline: [
     "Tu casa cabe en el móvil.",
@@ -73,15 +72,14 @@ export const hero = {
     { illustration: "casaMovil", rotate: -5.4, height: "1.125em" },
   ] as HeadlinePart[],
   subtitle:
-    "Escrituras, facturas, garantías, gastos y lo que vale tu casa, en un solo sitio. Le haces una foto a un papel y Hommi lo ordena solo.",
+    "Escrituras, facturas, garantías, gastos y mucho más en un solo sitio. Le haces una foto a un papel y Hommi lo ordena solo.",
   screen: "ficha" as ScreenKey,
-  screenBehind: "documentos" as ScreenKey,
 };
 
 // ---------------------------------------------------------------- Momentos
 export const moments = {
   eyebrow: "cuándo lo vas a agradecer",
-  title: "Los papeles de la casa siempre hacen falta en el peor momento.",
+  title: "Los papeles de tu casa siempre hacen falta en el peor momento.",
   cards: [
     { color: "cielo", title: "Cuando vendes.", text: "El comprador, el notario y el banco te piden lo mismo. Lo tienes todo en un enlace.", illustration: "cocodriloCelebra" },
     { color: "mantequilla", title: "Cuando algo se rompe.", text: "La factura de la caldera y su garantía, en el móvil, así el técnico no espera.", illustration: "cocodrilo" },
@@ -105,15 +103,15 @@ export const how = {
 export const extras = {
   id: "beneficios",
   eyebrow: "además",
-  title: "Pensado para que no tengas que pensar en ello.",
+  title: "Pensado para que no tengas que preocuparte por ello.",
   // Orden de lectura = orden de las tarjetas en el mosaico (ver components/Extras.tsx). Nunca dos pasteles iguales juntos.
   items: [
     { title: "Se ordena solo", text: "Nada de carpetas que mantener.", color: "cielo", illustration: "gato" },
     { title: "Desde el móvil", text: "Hommi va contigo, no en un cajón.", color: "mantequilla", illustration: "movil" },
     { title: "Historial de reformas", text: "Qué se hizo, cuándo y cuánto costó.", color: "mantequilla", illustration: "cocodrilo" },
-    { title: "Búsqueda rápida", text: "Escribe lo que buscas y aparece.", color: "rosa", illustration: "portatil" },
+    { title: "Búsqueda rápida", text: "Escribe lo que necesites y aparece.", color: "rosa", illustration: "portatil" },
     // TODO: confirmar que entra en el MVP
-    { title: "Para tu pareja también", text: "Los dos con la misma información.", color: "melocoton", illustration: "pareja" },
+    { title: "Tu hogar compartido", text: "Con tu pareja o inquilino.", color: "melocoton", illustration: "pareja" },
   ] as Array<{ title: string; text: string; color: PastelColor; illustration: keyof typeof illustrations }>,
 };
 
@@ -123,7 +121,7 @@ export const privacy = {
   eyebrow: "tus datos",
   title: "Tu casa es tuya. Tus datos, también.",
   // TODO: confirmar con el equipo antes de publicar (no prometemos nada técnico sin confirmar)
-  text: "Hommi no venderá tu información ni la usa para publicidad. Tú decides qué compartes y con quién.",
+  text: "Tú decides qué compartes y con quién.",
   points: [
     "Cada dato dice para qué lo usamos.",
     "Compartes solo lo que eliges.",
@@ -136,14 +134,13 @@ export const privacy = {
 export const faq = {
   id: "preguntas",
   eyebrow: "preguntas",
-  title: "Preguntas justas.",
+  title: "Preguntas frecuentes",
+  // Todas se muestran abiertas.
   items: [
-    { q: "¿Qué es Hommi?", a: "El pasaporte de tu casa: tus documentos, equipos, garantías, gastos y una estimación de lo que vale, en una app que se ordena sola." },
-    { q: "¿Cuándo sale?", a: "Estamos terminando la primera versión. Quien esté en la lista de espera la prueba antes que nadie." },
-    { q: "¿Cuánto cuesta?", a: "Todavía lo estamos decidiendo. Los de la lista de espera lo sabréis primero, y podréis probarla antes de pagar nada." },
-    { q: "¿Hommi tasa mi casa?", a: "No. Te damos una estimación orientativa, en horquilla, a partir de los metros y los precios de tu zona. Para una tasación oficial necesitas un tasador." },
+    { q: "¿Qué es Hommi?", a: "Es la APP para tener tu casa en el móvil: Documentos, equipos, garantías, gastos, valor y mucho más." },
+    { q: "¿Cuándo sale?", a: "Estamos terminando la primera versión. Apúntate a la lista de espera para ser el primero en probarla." },
+    { q: "¿Cuánto cuesta?", a: "Tener tu casa en Hommi no cuesta nada. Apúntate a la lista de espera para tener todos los detalles." },
     { q: "¿Qué hacéis con mi email?", a: "Solo lo usamos para avisarte del lanzamiento. No lo compartimos con nadie y puedes pedir que lo borremos cuando quieras." },
-    { q: "¿Qué pasa cuando me apunto?", a: "Nada más. Te escribimos cuando abramos para que seas de los primeros en probarla." },
   ],
 };
 
@@ -155,28 +152,21 @@ export const finalCta = {
 
 // ---------------------------------------------------------------- Footer
 export const footer = {
-  descriptor: "Hommi · El pasaporte de tu casa",
+  descriptor: "Hommi · Tu casa en el móvil",
+  // Como en Figma: la columna Legal (Privacidad, Aviso legal, Cookies) está oculta en el diseño.
+  // Las páginas /privacidad, /aviso-legal y /cookies siguen existiendo.
   columns: [
     {
       title: "Producto",
       links: [
         { label: "Cómo funciona", href: "#como-funciona" },
-            { label: "Privacidad", href: "#privacidad" },
+        { label: "Beneficios", href: "#beneficios" },
         { label: "Preguntas", href: "#preguntas" },
       ],
     },
     {
-      title: "Legal",
-      links: [
-        { label: "Privacidad", href: "/privacidad" },
-        { label: "Aviso legal", href: "/aviso-legal" },
-        { label: "Cookies", href: "/cookies" },
-      ],
-    },
-    {
       title: "Contacto",
-      // TODO: email de contacto
-      links: [{ label: "Email de contacto (próximamente)", href: "" }],
+      links: [{ label: "hola@hommi.es", href: "mailto:hola@hommi.es" }],
     },
   ],
   copyright: "© 2026 Hommi",
