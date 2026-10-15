@@ -13,9 +13,9 @@ export const illustrations = {
   perroAlquilando: { src: "/illustrations/perro-alquilando.png", width: 486, height: 375, alt: "Un perro con las llaves junto a una casa" },
   perroMovil: { src: "/illustrations/perro-movil.png", width: 453, height: 348, alt: "Un perro señalando una casa en la pantalla del móvil" },
   perroVenta: { src: "/illustrations/perro-venta.png", width: 540, height: 360, alt: "Un perro feliz saludando junto a su casa" },
-  perroPareja: { src: "/illustrations/perro-pareja.png", width: 524, height: 344, alt: "Una pareja de perros contentos" },
+  perroPareja: { src: "/illustrations/perro-pareja.png", width: 524, height: 345, alt: "Una pareja de perros contentos" },
   perroTranquilo: { src: "/illustrations/perro-tranquilo.png", width: 479, height: 422, alt: "Un perro tranquilo sentado" },
-  perroPortatil: { src: "/illustrations/perro-portatil.png", width: 638, height: 378, alt: "Un perro buscando algo en su portátil" },
+  perroPortatil: { src: "/illustrations/perro-portatil.png", width: 638, height: 379, alt: "Un perro buscando algo en su portátil" },
   perroLlaves: { src: "/illustrations/perro-llaves.png", width: 545, height: 410, alt: "Un perro feliz con un llavero en forma de casa" },
   perroDescansando: { src: "/illustrations/perro-descansando.png", width: 581, height: 399, alt: "Un perro durmiendo en su cama" },
 } satisfies Record<string, Illustration>;
@@ -63,7 +63,9 @@ export const hero = {
   eyebrow: "lista de espera abierta",
   // Titular: la segunda línea va en ink-soft y lleva la ilustración al final.
   headline: [
-    "Tu casa cabe en el móvil.",
+    "Tu casa cabe",
+    { brMobile: true },
+    "en el móvil.",
     { br: true },
     { soft: "Y está en orden." },
     { illustration: "perroMovil", height: "1.48em" },
