@@ -23,9 +23,10 @@ export function Nav() {
   }
 
   return (
-    <header className={`sticky top-0 z-40 bg-paper transition-[border-color] duration-200 border-b ${scrolled ? "border-line" : "border-transparent"}`}>
-      {/* Figma: márgenes de 64 px; el logo a la izquierda y, a la derecha, los enlaces (24 px de separación) y el botón */}
-      <div className="wrap-wide flex h-16 items-center justify-between">
+    // la línea inferior es una sombra de 1 px para que no sume altura (el menú mide justo 88 px)
+    <header className={`sticky top-0 z-40 bg-paper transition-shadow duration-200 ${scrolled ? "shadow-[0_1px_0_0_var(--line)]" : "shadow-[0_1px_0_0_transparent]"}`}>
+      {/* Figma: altura según contenido (botón de 40 px + 24 px arriba y 24 px abajo = 88 px) y márgenes laterales de 64 px; el logo a la izquierda y, a la derecha, los enlaces (24 px de separación) y el botón */}
+      <div className="wrap-wide flex items-center justify-between py-3 md:py-6">
         <a href="#" className="flex items-center gap-2" aria-label={`${BRAND_NAME}, inicio`}>
           <Image src={logo.src} width={logo.width} height={logo.height} alt="" priority className="h-9 w-9 object-contain" />
           <span className="t-title-2 text-ink" style={{ fontSize: 28 }}>{BRAND_NAME}</span>

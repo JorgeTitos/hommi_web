@@ -168,7 +168,7 @@ export function HowItWorks() {
             style={{ top: `${STEP_STARTS[i]}svh`, height: `${STEP_STARTS[i + 1] - STEP_STARTS[i]}svh` }}
           />
         ))}
-        <div className="sticky top-16 flex h-[calc(100svh-4rem)] items-center">
+        <div className="sticky top-[88px] flex h-[calc(100svh-88px)] items-center">
           <div className="grid w-full grid-cols-2 items-center gap-16">
             <ol className="m-0 flex list-none flex-col gap-10 p-0">
               {how.steps.map((s, i) => (

@@ -7,12 +7,12 @@ import { WaitlistInput } from "./WaitlistInput";
 
 /*
  * Hero en dos tarjetas (Figma): a la izquierda una tarjeta rosa con el texto, abajo del todo, y a la derecha una
- * tarjeta blanca con el iPhone centrado. 680 + 16 + 616 px dentro de 1312 px; la altura llena la pantalla.
+ * tarjeta blanca con el iPhone centrado. 680 + 16 + 616 px dentro de 1312 px; la altura llena la pantalla (menos el menú de 88 px y 24 px abajo). Entre el menú y la tarjeta quedan 24 px.
  * En móvil y tablet las tarjetas se apilan.
  */
 export function Hero() {
   return (
-    <section className="wrap-wide pt-2 pb-4 md:py-6">
+    <section className="wrap-wide pt-3 pb-4 md:pb-6 md:pt-0">
       <div className="grid gap-4 lg:h-[max(640px,calc(100svh-7rem))] lg:grid-cols-[680fr_616fr]">
         <div className="flex flex-col justify-end rounded-[24px] bg-pastel-rosa p-6 pt-14 md:p-8 lg:pt-8">
           <div className="flex flex-col gap-8 md:gap-10">
