@@ -9,12 +9,12 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /** Campo de lista de espera: un email y un botón. Se usa en el hero y en el CTA final. */
 export function WaitlistInput({ source, inputId, tone = "paper", align = "left", note }: {
-  source: "hero" | "final_cta"; inputId?: string; tone?: "paper" | "mantequilla"; align?: "left" | "center";
+  source: "hero" | "final_cta"; inputId?: string; tone?: "paper" | "mantequilla" | "rosa"; align?: "left" | "center";
   /** Nota bajo el campo (cambia entre el hero y el CTA final). */
   note?: string;
 }) {
   const center = align === "center";
-  const mutedText = tone === "mantequilla" ? "text-on-mantequilla-soft" : "text-ink-muted";
+  const mutedText = tone === "mantequilla" ? "text-on-mantequilla-soft" : tone === "rosa" ? "text-on-rosa-soft" : "text-ink-muted";
   const autoId = useId();
   const id = inputId ?? `waitlist-${autoId}`;
   const [status, setStatus] = useState<Status>("idle");

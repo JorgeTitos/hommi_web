@@ -5,15 +5,15 @@ import { SectionHeading } from "./SectionHeading";
 
 // Clases estáticas para que Tailwind las detecte. Titular en on-<color>, texto en on-<color>-soft.
 const pastel: Record<PastelColor, { bg: string; title: string; text: string }> = {
-  cielo: { bg: "bg-pastel-cielo", title: "text-on-cielo", text: "text-on-cielo-soft" },
-  mantequilla: { bg: "bg-pastel-mantequilla", title: "text-on-mantequilla", text: "text-on-mantequilla-soft" },
-  rosa: { bg: "bg-pastel-rosa", title: "text-on-rosa", text: "text-on-rosa-soft" },
-  melocoton: { bg: "bg-pastel-melocoton", title: "text-on-melocoton", text: "text-on-melocoton-soft" },
+  cielo: { bg: "bg-card", title: "text-on-cielo", text: "text-on-cielo-soft" },
+  mantequilla: { bg: "bg-card", title: "text-on-mantequilla", text: "text-on-mantequilla-soft" },
+  rosa: { bg: "bg-card", title: "text-on-rosa", text: "text-on-rosa-soft" },
+  melocoton: { bg: "bg-card", title: "text-on-melocoton", text: "text-on-melocoton-soft" },
 };
 
 export function Moments() {
   return (
-    <section className="mx-auto max-w-[1200px] px-4 py-24 md:px-16 md:py-32">
+    <section className="wrap py-12 md:py-16">
       <SectionHeading eyebrow={moments.eyebrow} title={moments.title} className="mb-12" align="center" />
       <div className="grid gap-4 md:grid-cols-3 md:gap-6">
         {moments.cards.map((c, i) => {

@@ -4,8 +4,8 @@ import { SectionHeading } from "./SectionHeading";
 /** Preguntas numeradas, todas visibles (son pocas, no hace falta plegarlas). */
 export function Faq() {
   return (
-    <section id={faq.id} className="mx-auto max-w-[1200px] px-4 py-24 md:px-16 md:py-32">
-      <div className="grid gap-12 md:grid-cols-[1fr_1.6fr] md:gap-16">
+    <section id={faq.id} className="wrap py-12 md:py-16">
+      <div className="grid gap-12 lg:grid-cols-[380px_1fr] lg:gap-16">
         <SectionHeading eyebrow={faq.eyebrow} title={faq.title} />
         <div className="border-t border-line">
           {faq.items.map((it, i) => (

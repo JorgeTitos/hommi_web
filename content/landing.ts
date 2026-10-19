@@ -20,14 +20,14 @@ export const illustrations = {
   perroDescansando: { src: "/illustrations/perro-descansando.png", width: 581, height: 399, alt: "Un perro durmiendo en su cama" },
 } satisfies Record<string, Illustration>;
 
-export const logo = { src: "/brand/hommi-logo.png", width: 763, height: 763 };
+export const logo = { src: "/brand/hommi-logo.png", width: 512, height: 512 };
 
-// ---------------------------------------------------------------- Mockups del hero
-// Imágenes de iPhone con marco incluido, en /public/mockups/. Para cambiarlas, sustituye el archivo (misma proporción).
-// Se sirven tal cual (sin recomprimir) para conservar la nitidez: ver components/Hero.tsx.
+// ---------------------------------------------------------------- Mockups
+// iPhone con marco incluido (exportados del Figma, a 2x). Para cambiarlos, sustituye el archivo en /public/mockups/.
+// Se sirven tal cual (sin recomprimir) para conservar la nitidez.
 export const mockups = {
-  front: { src: "/mockups/mockuphommi1.png", width: 659, height: 1271, alt: "Pantalla de inicio de Hommi: «Todo en orden», con accesos rápidos y próximos vencimientos" },
-  back: { src: "/mockups/mockuphommi2.png", width: 653, height: 1259, alt: "Pantalla de documentos de Hommi: «24 documentos», con los más recientes" },
+  hero: { src: "/mockups/hero-phone.png", width: 659, height: 1271, alt: "Pantalla de inicio de Hommi: «Todo en orden», con accesos rápidos y próximos vencimientos" },
+  cta: { src: "/mockups/cta-phone.png", width: 592, height: 1142, alt: "Pantalla de inicio de Hommi con «Todo en orden»" },
 };
 
 // ---------------------------------------------------------------- Navegación
@@ -60,11 +60,8 @@ export const hero = {
   // Titular: la segunda línea va en ink-soft y lleva la ilustración al final.
   headline: [
     "Tu casa cabe",
-    { brMobile: true },
-    "en el móvil.",
     { br: true },
-    { soft: "Y se ordena sola." },
-    { illustration: "perroMovil", height: "1.48em" },
+    "en el móvil.",
   ] as HeadlinePart[],
   subtitle:
     "Escrituras, facturas, garantías, gastos y mucho más en un solo sitio. Le haces una foto a un papel y Hommi lo ordena solo.",
@@ -107,26 +104,16 @@ export const extras = {
   id: "beneficios",
   eyebrow: "además",
   title: "Pensado para que no tengas que preocuparte por ello.",
-  // Orden de lectura = orden de las tarjetas en el mosaico (ver components/Extras.tsx). Nunca dos pasteles iguales juntos.
+  // Orden de lectura = orden de las tarjetas en el mosaico (ver components/Extras.tsx). `color` solo tiñe los textos.
   items: [
     { title: "Se ordena solo", text: "Nada de carpetas que mantener.", color: "cielo", illustration: "perroDescansando" },
     { title: "Desde el móvil", text: "Hommi va contigo, no en un cajón.", color: "mantequilla", illustration: "perroMovil" },
     { title: "Historial de reformas", text: "Qué se hizo, cuándo y cuánto costó.", color: "mantequilla", illustration: "perroAgobiado" },
     { title: "Búsqueda rápida", text: "Escribe lo que necesites y aparece.", color: "rosa", illustration: "perroPortatil" },
     { title: "Tu hogar compartido", text: "Con tu pareja o inquilino.", color: "melocoton", illustration: "perroPareja" },
+    { title: "Tu patrimonio y rentabilidad", text: "Qué vale tu casa, cuánto costó y qué falta por pagar.", color: "mantequilla", illustration: "perroTranquilo" },
+    { title: "Tu casa es tuya y tus datos también.", text: "Tú decides qué compartes y con quién.", color: "mantequilla", illustration: "perroLlaves" },
   ] as Array<{ title: string; text: string; color: PastelColor; illustration: keyof typeof illustrations }>,
-};
-
-// ---------------------------------------------------------------- Privacidad
-export const privacy = {
-  id: "privacidad",
-  eyebrow: "tus datos",
-  title: "Tu casa es tuya. Tus datos, también.",
-  text: "Tú decides qué compartes y con quién.",
-  points: [
-    "Cada dato dice para qué lo usamos.",
-    "Compartes solo lo que eliges.",
-  ],
 };
 
 // ---------------------------------------------------------------- Preguntas

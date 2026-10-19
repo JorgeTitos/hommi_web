@@ -2,13 +2,13 @@ import Image from "next/image";
 import { hero } from "@/content/landing";
 
 /** Prueba social: avatares solapados, estrellas y una frase corta. Refuerza el dejar el email. */
-export function SocialProof() {
+export function SocialProof({ ring = "ring-paper" }: { ring?: string }) {
   const { proof } = hero;
   return (
     <div className="flex items-center gap-4">
       <div className="flex shrink-0 -space-x-2.5 sm:-space-x-3" aria-hidden>
         {proof.avatars.map((src) => (
-          <Image key={src} src={src} width={192} height={192} alt="" sizes="44px" className="h-9 w-9 rounded-full ring-[3px] ring-paper sm:h-11 sm:w-11" />
+          <Image key={src} src={src} width={192} height={192} alt="" sizes="44px" className={`h-9 w-9 rounded-full ring-[3px] ${ring} sm:h-11 sm:w-11`} />
         ))}
       </div>
       <div>

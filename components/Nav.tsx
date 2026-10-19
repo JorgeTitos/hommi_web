@@ -24,17 +24,20 @@ export function Nav() {
 
   return (
     <header className={`sticky top-0 z-40 bg-paper transition-[border-color] duration-200 border-b ${scrolled ? "border-line" : "border-transparent"}`}>
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-4 md:px-16">
+      {/* Figma: márgenes de 64 px; el logo a la izquierda y, a la derecha, los enlaces (24 px de separación) y el botón */}
+      <div className="wrap-wide flex h-16 items-center justify-between">
         <a href="#" className="flex items-center gap-2" aria-label={`${BRAND_NAME}, inicio`}>
-          <Image src={logo.src} width={logo.width} height={logo.height} alt="" priority className="h-9 w-9" />
-          <span className="t-title-2 text-ink" style={{ fontSize: 26 }}>{BRAND_NAME}</span>
+          <Image src={logo.src} width={logo.width} height={logo.height} alt="" priority className="h-9 w-9 object-contain" />
+          <span className="t-title-2 text-ink" style={{ fontSize: 28 }}>{BRAND_NAME}</span>
         </a>
-        <nav aria-label="Principal" className="hidden items-center gap-8 md:flex">
-          {nav.links.map((l) => (
-            <a key={l.href} href={l.href} className="text-[15px] font-medium text-ink-soft hover:text-ink">{l.label}</a>
-          ))}
-        </nav>
-        <button type="button" onClick={goToWaitlist} className="hg-btn hg-btn--sm">{nav.cta}</button>
+        <div className="flex items-center gap-6">
+          <nav aria-label="Principal" className="hidden items-center gap-8 md:flex">
+            {nav.links.map((l) => (
+              <a key={l.href} href={l.href} className="text-[16px] leading-[26px] text-ink-soft hover:text-ink">{l.label}</a>
+            ))}
+          </nav>
+          <button type="button" onClick={goToWaitlist} className="hg-btn hg-btn--sm">{nav.cta}</button>
+        </div>
       </div>
     </header>
   );

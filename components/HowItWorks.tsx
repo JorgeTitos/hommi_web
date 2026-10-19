@@ -131,7 +131,7 @@ export function HowItWorks() {
   }, []);
 
   return (
-    <section id={how.id} className="mx-auto max-w-[1200px] px-4 py-24 md:px-16 md:pb-0 md:pt-32">
+    <section id={how.id} className="wrap py-12 md:pb-0 md:pt-16">
       <div className="mb-12 md:mb-8">
         <p className="t-eyebrow mb-4 mt-0">{how.eyebrow}</p>
         <h2 className="t-display-l max-w-[700px]">
@@ -170,7 +170,7 @@ export function HowItWorks() {
         ))}
         <div className="sticky top-16 flex h-[calc(100svh-4rem)] items-center">
           <div className="grid w-full grid-cols-2 items-center gap-16">
-            <ol className="m-0 flex list-none flex-col gap-8 p-0">
+            <ol className="m-0 flex list-none flex-col gap-10 p-0">
               {how.steps.map((s, i) => (
                 <li
                   key={s.n}

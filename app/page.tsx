@@ -6,7 +6,6 @@ import { Hero } from "@/components/Hero";
 import { HowItWorks } from "@/components/HowItWorks";
 import { Moments } from "@/components/Moments";
 import { Nav } from "@/components/Nav";
-import { Privacy } from "@/components/Privacy";
 
 export default function Home() {
   return (
@@ -17,7 +16,6 @@ export default function Home() {
         <Moments />
         <HowItWorks />
         <Extras />
-        <Privacy />
         <Faq />
         <FinalCta />
       </main>
