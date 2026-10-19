@@ -68,9 +68,8 @@ export const hero = {
   // Prueba social bajo el formulario: avatares (perros de la marca), 5 estrellas y un texto.
   // TODO: confirmar que la cifra es cierta antes de publicar (no es una estimación ni la de la encuesta).
   proof: {
-    lead: "Únete a",
     count: "+50",
-    text: "usuarios que van a tener su casa en el móvil",
+    text: "propietarios ya en la lista de espera",
     stars: 5,
     avatars: ["/avatars/avatar-1.png", "/avatars/avatar-2.png", "/avatars/avatar-3.png", "/avatars/avatar-4.png", "/avatars/avatar-5.png"],
   },

@@ -27,9 +27,9 @@ function ShotCard({ active }: { active: boolean }) {
         <div className="a-flash" />
       </div>
       <div className="flex flex-wrap gap-2">
-        <span className="a-chip-1 rounded-full border border-ink bg-ink px-4 py-2 text-[14px] leading-[21px] text-on-ink">Hacer una foto</span>
-        <span className="a-chip-2 rounded-full border border-line-strong px-4 py-2 text-[14px] leading-[21px] text-ink-soft">Subir un PDF</span>
-        <span className="a-chip-3 rounded-full border border-line-strong px-4 py-2 text-[14px] leading-[21px] text-ink-soft">Reenviar un email</span>
+        {["Hacer una foto", "Subir un PDF", "Reenviar un email"].map((t) => (
+          <span key={t} className="rounded-full border border-ink px-4 py-2 text-[14px] leading-[21px] text-ink">{t}</span>
+        ))}
       </div>
     </div>
   );
@@ -78,7 +78,11 @@ function SearchCard({ active }: { active: boolean }) {
       <div className="flex flex-col gap-3">
         {results.map(([t, m, b, c], i) => (
           <div key={t} className={`a-res-${i + 1} flex items-center gap-3 rounded-[var(--radius-md)] bg-paper px-3 py-3`}>
-            <div className="h-10 w-10 shrink-0 rounded-[var(--radius-sm)] bg-paper-deep" />
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-paper-deep text-ink-soft">
+              <svg aria-hidden viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /><path d="M9 13h6M9 17h4" />
+              </svg>
+            </span>
             <div className="min-w-0 flex-1">
               <p className="m-0 text-[15px] leading-5 font-semibold text-ink">{t}</p>
               <p className="hg-mono m-0 text-[12px] leading-4 text-ink-muted">{m}</p>
@@ -108,7 +112,7 @@ function InView({ children }: { children: (active: boolean) => React.ReactNode }
 }
 
 // Dónde (en vh, medido desde el inicio del bloque) empieza cada paso al hacer scroll en escritorio.
-const STEP_STARTS = [0, 110, 190, 300];
+const STEP_STARTS = [0, 74, 107, 190];
 
 /**
  * Escritorio: el bloque se queda fijo (sticky) mientras haces scroll. A la izquierda se van acumulando los títulos
@@ -140,7 +144,7 @@ export function HowItWorks() {
       </div>
 
       {/* Móvil: pasos apilados */}
-      <ol className="m-0 flex list-none flex-col gap-16 p-0 md:hidden">
+      <ol className="how-mobile m-0 flex list-none flex-col gap-16 p-0 md:hidden">
         {how.steps.map((s, i) => {
           const Card = cards[i];
           return (
@@ -157,7 +161,7 @@ export function HowItWorks() {
       </ol>
 
       {/* Escritorio: bloque largo con un tramo por paso; dentro, el contenido fijo */}
-      <div className="relative hidden md:block" style={{ height: `${STEP_STARTS[3]}svh` }}>
+      <div className="how-desktop relative hidden md:block" style={{ height: `${STEP_STARTS[3]}svh` }}>
         {how.steps.map((s, i) => (
           <div
             key={s.n}
@@ -175,21 +179,17 @@ export function HowItWorks() {
                 <li
                   key={s.n}
                   aria-hidden={i > active}
-                  className={`transition-[opacity,transform] duration-500 ${i <= active ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
+                  className={`transition-opacity duration-300 ${i <= active ? "opacity-100" : "opacity-0"}`}
                 >
                   <p className="hg-mono mt-0 mb-3 text-[15px] font-medium text-ink-muted">{s.n}</p>
                   <h3 className="t-title-1 m-0">{s.title}</h3>
-                  <div className={`grid transition-[grid-template-rows,opacity] duration-500 ${i === active ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-                    <div className="overflow-hidden">
-                      <p className="m-0 max-w-[36ch] pt-4 text-[19px] leading-[30px] text-ink-muted">{s.text}</p>
-                    </div>
-                  </div>
+                  <p className={`m-0 max-w-[36ch] pt-4 text-[19px] leading-[30px] text-ink-muted ${i === active ? "how-fade" : "hidden"}`}>{s.text}</p>
                 </li>
               ))}
             </ol>
             <div className="grid">
               {cards.map((Card, i) => (
-                <div key={i} className={`col-start-1 row-start-1 w-full max-w-[504px] justify-self-end transition-opacity duration-500 ${i === active ? "opacity-100" : "pointer-events-none opacity-0"}`} aria-hidden={i !== active}>
+                <div key={i} className={`col-start-1 row-start-1 w-full max-w-[504px] justify-self-end transition-opacity duration-300 ${i === active ? "opacity-100" : "pointer-events-none opacity-0"}`} aria-hidden={i !== active}>
                   <Card active={i === active} />
                 </div>
               ))}

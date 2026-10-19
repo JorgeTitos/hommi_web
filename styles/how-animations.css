@@ -1,44 +1,40 @@
 /* Animaciones de las tarjetas de "Así funciona". Solo corren cuando la tarjeta está activa (data-active="true"):
    así se reinician cada vez que aparece. El estado por defecto (sin animación) es el diseño completo y estático. */
 
-/* Paso 1 · Añadir un papel: el papel entra, un escáner lo recorre y hace flash; los chips van rotando */
-@keyframes how-paper { 0% { opacity: 0; transform: translateY(48px) scale(.96); } 12% { opacity: 1; transform: none; } 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-14px); } }
-@keyframes how-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-@keyframes how-scan { 0%, 14% { top: 0; opacity: 0; } 18% { opacity: 1; } 50% { top: calc(100% - 3px); opacity: 1; } 54%, 100% { top: calc(100% - 3px); opacity: 0; } }
-@keyframes how-flash { 0%, 56% { opacity: 0; } 59% { opacity: .8; } 68%, 100% { opacity: 0; } }
-@keyframes how-chip-a { 0%, 30% { background: var(--ink); color: var(--on-ink); border-color: var(--ink); } 34%, 100% { background: transparent; color: var(--ink-soft); border-color: var(--line-strong); } }
-@keyframes how-chip-b { 0%, 30% { background: transparent; color: var(--ink-soft); border-color: var(--line-strong); } 34%, 64% { background: var(--ink); color: var(--on-ink); border-color: var(--ink); } 68%, 100% { background: transparent; color: var(--ink-soft); border-color: var(--line-strong); } }
-@keyframes how-chip-c { 0%, 64% { background: transparent; color: var(--ink-soft); border-color: var(--line-strong); } 68%, 96% { background: var(--ink); color: var(--on-ink); border-color: var(--ink); } 100% { background: transparent; color: var(--ink-soft); border-color: var(--line-strong); } }
+/* Cada animación se reproduce una vez, dura poco y termina en el diseño completo (nada se apaga ni se repite). */
+.how-fade { animation: how-fade .3s ease-out both; }
+@keyframes how-fade { from { opacity: 0; } to { opacity: 1; } }
 
+/* Paso 1 · Añadir un papel: el papel entra y un escáner lo recorre */
+@keyframes how-paper { from { opacity: 0; transform: translateY(32px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes how-scan { 0% { top: 0; opacity: 1; } 90% { top: calc(100% - 3px); opacity: 1; } 100% { top: calc(100% - 3px); opacity: 0; } }
+@keyframes how-flash { 0%, 80% { opacity: 0; } 90% { opacity: .7; } 100% { opacity: 0; } }
 .a-scan { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--ink); opacity: 0; }
 .a-flash { position: absolute; inset: 0; background: var(--card); opacity: 0; pointer-events: none; }
-.how-anim[data-active="true"] .a-paper { animation: how-paper 6s ease-in-out infinite; }
-.how-anim[data-active="true"] .a-bob { animation: how-bob 2.4s ease-in-out infinite; }
-.how-anim[data-active="true"] .a-scan { animation: how-scan 6s linear infinite; }
-.how-anim[data-active="true"] .a-flash { animation: how-flash 6s ease-out infinite; }
-.how-anim[data-active="true"] .a-chip-1 { animation: how-chip-a 6s linear infinite; }
-.how-anim[data-active="true"] .a-chip-2 { animation: how-chip-b 6s linear infinite; }
-.how-anim[data-active="true"] .a-chip-3 { animation: how-chip-c 6s linear infinite; }
+.how-anim[data-active="true"] .a-paper { animation: how-paper .5s ease-out both; }
+.how-anim[data-active="true"] .a-scan { animation: how-scan 1s .4s linear both; }
+.how-anim[data-active="true"] .a-flash { animation: how-flash 1s .4s ease-out both; }
 
-/* Paso 2 · Hommi lo ordena: los datos van apareciendo uno tras otro */
-@keyframes how-row { 0% { opacity: 0; transform: translateY(10px); } 6% { opacity: 1; transform: none; } 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
-@keyframes how-pop { 0%, 6% { opacity: 0; transform: scale(.6); } 12% { opacity: 1; transform: scale(1.08); } 16%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(.9); } }
-.how-anim[data-active="true"] .a-row { animation: how-row 8s ease-out infinite backwards; animation-delay: calc(var(--i, 0) * .5s); }
-.how-anim[data-active="true"] .a-pop { animation: how-pop 8s ease-out infinite backwards; animation-delay: .5s; }
+/* Paso 2 · Hommi lo ordena: los datos aparecen uno tras otro */
+@keyframes how-row { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes how-pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+.how-anim[data-active="true"] .a-row { animation: how-row .3s ease-out both; animation-delay: calc(var(--i, 0) * .1s); }
+.how-anim[data-active="true"] .a-pop { animation: how-pop .3s .1s ease-out both; }
 
 /* Paso 3 · Lo encuentras en segundos: se escribe «caldera» y aparecen los resultados */
-@keyframes how-type { 0%, 6% { width: 0; } 22%, 90% { width: 7.2ch; } 96%, 100% { width: 0; } }
+@keyframes how-type { from { width: 0; } to { width: 7.2ch; } }
 @keyframes how-blink { to { visibility: hidden; } }
-@keyframes how-res-1 { 0%, 24% { opacity: 0; transform: translateY(12px); } 29%, 90% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: translateY(-4px); } }
-@keyframes how-res-2 { 0%, 30% { opacity: 0; transform: translateY(12px); } 35%, 90% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: translateY(-4px); } }
-@keyframes how-res-3 { 0%, 36% { opacity: 0; transform: translateY(12px); } 41%, 90% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: translateY(-4px); } }
+@keyframes how-res { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .a-type { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; }
-.how-anim[data-active="true"] .a-type { animation: how-type 8s steps(7, end) infinite; }
+.how-anim[data-active="true"] .a-type { animation: how-type .7s steps(7, end) both; }
 .how-anim[data-active="true"] .a-cursor { animation: how-blink 1s steps(2, start) infinite; }
-.how-anim[data-active="true"] .a-res-1 { animation: how-res-1 8s ease-out infinite; }
-.how-anim[data-active="true"] .a-res-2 { animation: how-res-2 8s ease-out infinite; }
-.how-anim[data-active="true"] .a-res-3 { animation: how-res-3 8s ease-out infinite; }
+.how-anim[data-active="true"] .a-res-1 { animation: how-res .3s .8s ease-out both; }
+.how-anim[data-active="true"] .a-res-2 { animation: how-res .3s .9s ease-out both; }
+.how-anim[data-active="true"] .a-res-3 { animation: how-res .3s 1s ease-out both; }
 
+/* Movimiento reducido: sin animaciones ni sticky; los tres pasos, uno debajo de otro */
 @media (prefers-reduced-motion: reduce) {
-  .how-anim, .how-anim * { animation: none !important; }
+  .how-anim, .how-anim *, .how-fade { animation: none !important; }
+  .how-desktop { display: none !important; }
+  .how-mobile { display: flex !important; }
 }
