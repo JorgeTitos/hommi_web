@@ -31,7 +31,7 @@ export function Hero() {
           <Image
             src={mockups.front.src} width={mockups.front.width} height={mockups.front.height} alt={mockups.front.alt}
             sizes="(min-width: 1024px) 360px, 300px" unoptimized priority
-            className="absolute left-0 top-0 z-10 h-auto w-[86.3%]"
+            className="absolute left-0 top-0 z-10 h-auto w-[82.4%]"
           />
         </div>
       </div>
