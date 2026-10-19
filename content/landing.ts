@@ -24,10 +24,10 @@ export const logo = { src: "/brand/hommi-logo.png", width: 763, height: 763 };
 
 // ---------------------------------------------------------------- Mockups del hero
 // Imágenes de iPhone con marco incluido, en /public/mockups/. Para cambiarlas, sustituye el archivo (misma proporción).
-// TODO: pasar versiones en mayor resolución (ahora 320 px y 296 px de ancho; se ven algo suaves en pantallas retina).
+// Se sirven tal cual (sin recomprimir) para conservar la nitidez: ver components/Hero.tsx.
 export const mockups = {
-  front: { src: "/mockups/mockuphommi1.png", width: 320, height: 617, alt: "Pantalla de inicio de Hommi: «Todo en orden», con accesos rápidos y próximos vencimientos" },
-  back: { src: "/mockups/mockuphommi2.png", width: 296, height: 571, alt: "Pantalla de documentos de Hommi: «24 documentos», con los más recientes" },
+  front: { src: "/mockups/mockuphommi1.png", width: 659, height: 1271, alt: "Pantalla de inicio de Hommi: «Todo en orden», con accesos rápidos y próximos vencimientos" },
+  back: { src: "/mockups/mockuphommi2.png", width: 653, height: 1259, alt: "Pantalla de documentos de Hommi: «24 documentos», con los más recientes" },
 };
 
 // ---------------------------------------------------------------- Navegación

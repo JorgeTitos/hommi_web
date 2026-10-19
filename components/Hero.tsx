@@ -17,7 +17,7 @@ export function Hero() {
           <WaitlistInput source="hero" inputId={HERO_INPUT_ID} note={waitlist.heroNote} />
         </div>
 
-        {/* Móvil de delante a la izquierda y el segundo asomando por detrás a la derecha (algo más bajo y pequeño).
+        {/* Móvil de delante a la izquierda (imágenes sin optimizar: se sirven los PNG originales para no perder nitidez) y el segundo asomando por detrás a la derecha (algo más bajo y pequeño).
             En escritorio el conjunto escala con el ancho de pantalla (de 300 a 410 px) y el segundo móvil sobresale un poco del margen. */}
         <div
           className="relative mx-auto aspect-[410/639] w-full max-w-[410px] lg:mx-0 lg:w-[var(--w)] lg:max-w-none lg:mr-[calc(var(--w)*-0.195)]"
@@ -25,12 +25,12 @@ export function Hero() {
         >
           <Image
             src={mockups.back.src} width={mockups.back.width} height={mockups.back.height} alt={mockups.back.alt}
-            sizes="(min-width: 1024px) 310px, 260px"
+            sizes="(min-width: 1024px) 310px, 260px" unoptimized priority
             className="absolute right-0 top-[3.6%] h-auto w-[74.9%]"
           />
           <Image
             src={mockups.front.src} width={mockups.front.width} height={mockups.front.height} alt={mockups.front.alt}
-            sizes="(min-width: 1024px) 360px, 300px" priority
+            sizes="(min-width: 1024px) 360px, 300px" unoptimized priority
             className="absolute left-0 top-0 z-10 h-auto w-[86.3%]"
           />
         </div>
