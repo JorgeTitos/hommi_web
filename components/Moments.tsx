@@ -13,7 +13,7 @@ const pastel: Record<PastelColor, { bg: string; title: string; text: string }> =
 
 export function Moments() {
   return (
-    <section className="wrap py-12 md:py-16">
+    <section className="wrap pb-12 pt-24 md:pb-16 md:pt-28">
       <SectionHeading eyebrow={moments.eyebrow} title={moments.title} className="mb-8" align="center" />
       <div className="grid gap-4 md:grid-cols-3 md:gap-6">
         {moments.cards.map((c, i) => {

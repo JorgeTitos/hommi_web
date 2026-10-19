@@ -71,8 +71,8 @@ export function WaitlistInput({ source, inputId, tone = "paper", align = "left",
   const invalid = status === "invalid";
   return (
     <div ref={wrapRef} className={`w-full max-w-[520px] ${center ? "mx-auto" : ""}`}>
-      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-2">
-        <div className={`hg-field w-full sm:w-[340px] sm:flex-none ${invalid ? "hg-field--error" : ""}`}>
+      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-2">
+        <div className={`hg-field relative w-full sm:w-[340px] sm:flex-none ${invalid ? "hg-field--error" : ""}`}>
           <label htmlFor={id} className="sr-only">{copy.label}</label>
           <input
             id={id}
@@ -87,13 +87,13 @@ export function WaitlistInput({ source, inputId, tone = "paper", align = "left",
             onFocus={() => { if (!started.current) { started.current = true; track("waitlist_started", { source }); } }}
             onChange={(e) => { setEmail(e.target.value); if (status !== "idle") setStatus("idle"); }}
           />
-          {invalid && <p id={`${id}-help`} className="hg-field__help" role="alert">{copy.invalid}</p>}
+          {invalid && <p id={`${id}-help`} className="hg-field__help sm:absolute sm:left-0 sm:top-[calc(100%+8px)]" role="alert">{copy.invalid}</p>}
         </div>
         {/* Honeypot: invisible para personas; los bots lo rellenan */}
         <div className="sr-only-hp" aria-hidden="true">
           <label>No rellenar<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
         </div>
-        <button type="submit" className="hg-btn hg-btn--rect" disabled={sending}>
+        <button type="submit" className="hg-btn hg-btn--rect sm:h-[52px]" disabled={sending}>
           {sending ? copy.sending : copy.button}
         </button>
       </form>
