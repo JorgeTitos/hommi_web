@@ -78,7 +78,7 @@ export const hero = {
 // ---------------------------------------------------------------- Momentos
 export const moments = {
   eyebrow: "cuándo lo vas a agradecer",
-  title: "Los papeles de tu casa siempre hacen falta en el peor momento.",
+  title: "Para cuando lo necesites, tienes Hommi.",
   cards: [
     { color: "cielo", title: "Cuando vendes.", text: "El comprador, el notario y el banco te piden lo mismo. Lo tienes todo en un enlace.", illustration: "perroAlquilando", size: [151, 129] },
     { color: "mantequilla", title: "Cuando algo se rompe.", text: "La factura de la caldera y su garantía, en el móvil, así el técnico no espera.", illustration: "perroAgobiado", size: [135, 135] },
@@ -90,11 +90,11 @@ export const moments = {
 export const how = {
   id: "como-funciona",
   eyebrow: "así funciona",
-  title: "Tres pasos.\nEl resto lo hace Hommi.",
+  title: "Tú haces la foto.\nHommi hace el resto.",
   steps: [
-    { n: "01", title: "Hazle una foto.", text: "O sube un PDF, o reenvía el email de la factura." },
-    { n: "02", title: "Hommi lo ordena.", text: "Reconoce qué es, saca las fechas y los importes, y lo guarda donde toca." },
-    { n: "03", title: "Lo encuentras en segundos.", text: "Busca «caldera» y ahí está: factura, garantía y manual." },
+    { n: "01", title: "Hazle una foto al papel.", text: "Sin escanear ni rellenar nada. También puedes subir un PDF o reenviar el email donde te llegó." },
+    { n: "02", title: "Hommi lo ordena por ti.", text: "Sabe qué es, apunta fechas e importes y lo guarda en su sitio. Y te avisa antes de que caduque." },
+    { n: "03", title: "Lo encuentras en segundos.", text: "Escribe «caldera» y aparecen la factura, la garantía y el manual, todo junto." },
   ],
 };
 
