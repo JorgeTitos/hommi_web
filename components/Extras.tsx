@@ -68,7 +68,7 @@ export function Extras() {
 
   return (
     <section id={extras.id} className="wrap py-12 md:py-16">
-      <SectionHeading eyebrow={extras.eyebrow} title={extras.title} className="mb-12" />
+      <SectionHeading eyebrow={extras.eyebrow} title={extras.title} className="mb-8" />
       <div className="grid auto-rows-fr gap-4 lg:flex lg:flex-col lg:gap-6">
         <div className="contents lg:grid lg:grid-cols-[390fr_390fr_364fr] lg:grid-rows-[206px_260px] lg:gap-6">
           {[0, 1, 2, 3, 4].map(card)}

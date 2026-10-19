@@ -132,7 +132,7 @@ export function HowItWorks() {
 
   return (
     <section id={how.id} className="wrap py-12 md:pb-0 md:pt-16">
-      <div className="mb-12 md:mb-8">
+      <div className="mb-8 md:mb-0">
         <p className="t-eyebrow mb-4 mt-0">{how.eyebrow}</p>
         <h2 className="t-display-l max-w-[700px]">
           {how.title.split("\n").map((l, i) => <span key={i}>{i > 0 && <br />}{l}</span>)}
@@ -168,8 +168,8 @@ export function HowItWorks() {
             style={{ top: `${STEP_STARTS[i]}svh`, height: `${STEP_STARTS[i + 1] - STEP_STARTS[i]}svh` }}
           />
         ))}
-        <div className="sticky top-[88px] flex h-[calc(100svh-88px)] items-center">
-          <div className="grid w-full grid-cols-2 items-center gap-16">
+        <div className="sticky top-[88px] flex h-[calc(100svh-88px)] items-start pt-8">
+          <div className="grid w-full grid-cols-2 items-start gap-16">
             <ol className="m-0 flex list-none flex-col gap-10 p-0">
               {how.steps.map((s, i) => (
                 <li
