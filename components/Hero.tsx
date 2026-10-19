@@ -2,6 +2,7 @@ import Image from "next/image";
 import { hero, mockups, waitlist } from "@/content/landing";
 import { HeadlineIllustrated } from "./HeadlineIllustrated";
 import { HERO_INPUT_ID } from "./Nav";
+import { SocialProof } from "./SocialProof";
 import { WaitlistInput } from "./WaitlistInput";
 
 export function Hero() {
@@ -15,6 +16,8 @@ export function Hero() {
           <HeadlineIllustrated as="h1" parts={hero.headline} className="t-display-xl t-hero" imgHeight="1.48em" priority />
           <p className="m-0 max-w-[560px] text-[19px] leading-[30px] text-ink-muted">{hero.subtitle}</p>
           <WaitlistInput source="hero" inputId={HERO_INPUT_ID} note={waitlist.heroNote} />
+          {/* a buena distancia del formulario */}
+          <div className="mt-10 md:mt-12"><SocialProof /></div>
         </div>
 
         {/* Móvil de delante a la izquierda (imágenes sin optimizar: se sirven los PNG originales para no perder nitidez) y el segundo asomando por detrás a la derecha (algo más bajo y pequeño).
