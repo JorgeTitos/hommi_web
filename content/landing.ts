@@ -22,17 +22,13 @@ export const illustrations = {
 
 export const logo = { src: "/brand/hommi-logo.png", width: 763, height: 763 };
 
-// ---------------------------------------------------------------- Pantallas del iPhone
-// TODO: sustituir por mockup real (mismo nombre de archivo en /public/mockups/, proporción 390×844)
-export const screens = {
-  ficha: { src: "/mockups/ficha-casa.png", alt: "Pantalla Ficha de la casa" },
-  documentos: { src: "/mockups/documentos.png", alt: "Pantalla Documentos" },
-  avisos: { src: "/mockups/avisos.png", alt: "Pantalla Avisos" },
-  gastos: { src: "/mockups/gastos.png", alt: "Pantalla Gastos" },
-  valor: { src: "/mockups/valor.png", alt: "Pantalla Valor" },
-  compartir: { src: "/mockups/compartir.png", alt: "Pantalla Compartir" },
-} as const;
-export type ScreenKey = keyof typeof screens;
+// ---------------------------------------------------------------- Mockups del hero
+// Imágenes de iPhone con marco incluido, en /public/mockups/. Para cambiarlas, sustituye el archivo (misma proporción).
+// TODO: pasar versiones en mayor resolución (ahora 320 px y 296 px de ancho; se ven algo suaves en pantallas retina).
+export const mockups = {
+  front: { src: "/mockups/mockuphommi1.png", width: 320, height: 617, alt: "Pantalla de inicio de Hommi: «Todo en orden», con accesos rápidos y próximos vencimientos" },
+  back: { src: "/mockups/mockuphommi2.png", width: 296, height: 571, alt: "Pantalla de documentos de Hommi: «24 documentos», con los más recientes" },
+};
 
 // ---------------------------------------------------------------- Navegación
 export const nav = {
@@ -72,7 +68,6 @@ export const hero = {
   ] as HeadlinePart[],
   subtitle:
     "Escrituras, facturas, garantías, gastos y mucho más en un solo sitio. Le haces una foto a un papel y Hommi lo ordena solo.",
-  screen: "ficha" as ScreenKey,
 };
 
 // ---------------------------------------------------------------- Momentos
