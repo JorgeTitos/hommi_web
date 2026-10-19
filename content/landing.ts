@@ -112,7 +112,6 @@ export const extras = {
     { title: "Desde el móvil", text: "Hommi va contigo, no en un cajón.", color: "mantequilla", illustration: "perroMovil" },
     { title: "Historial de reformas", text: "Qué se hizo, cuándo y cuánto costó.", color: "mantequilla", illustration: "perroAgobiado" },
     { title: "Búsqueda rápida", text: "Escribe lo que necesites y aparece.", color: "rosa", illustration: "perroPortatil" },
-    // TODO: confirmar que entra en el MVP
     { title: "Tu hogar compartido", text: "Con tu pareja o inquilino.", color: "melocoton", illustration: "perroPareja" },
   ] as Array<{ title: string; text: string; color: PastelColor; illustration: keyof typeof illustrations }>,
 };
@@ -122,12 +121,10 @@ export const privacy = {
   id: "privacidad",
   eyebrow: "tus datos",
   title: "Tu casa es tuya. Tus datos, también.",
-  // TODO: confirmar con el equipo antes de publicar (no prometemos nada técnico sin confirmar)
   text: "Tú decides qué compartes y con quién.",
   points: [
     "Cada dato dice para qué lo usamos.",
     "Compartes solo lo que eliges.",
-    // TODO: confirmar — ubicación de los servidores
     "Datos guardados en servidores de la Unión Europea.",
   ],
 };

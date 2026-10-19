@@ -9,9 +9,14 @@ const geist = Geist({ variable: "--font-geist", subsets: ["latin"], weight: ["40
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 
 const description =
-  "Escrituras, facturas, garantías, gastos y lo que vale tu casa, en un solo sitio. Apúntate a la lista de espera de Hommi.";
+  "Escrituras, facturas, garantías, gastos y mucho más en un solo sitio. Apúntate a la lista de espera de Hommi.";
+
+// URL pública para que las imágenes de vista previa (Open Graph) tengan dirección absoluta.
+// En Vercel se toma del dominio de producción; en local, de localhost.
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: BRAND_TITLE,
   description,
   openGraph: {
@@ -19,8 +24,10 @@ export const metadata: Metadata = {
     description,
     locale: "es_ES",
     type: "website",
-    // TODO: imagen Open Graph (1200×630) en /public/og.png
+    siteName: "Hommi",
+    // La imagen para compartir es app/opengraph-image.jpg (1200×630), que Next añade solo.
   },
+  twitter: { card: "summary_large_image", title: BRAND_TITLE, description },
 };
 
 export const viewport: Viewport = { themeColor: "#F3F1EA" };
