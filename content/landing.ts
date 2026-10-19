@@ -63,7 +63,7 @@ export const hero = {
     { brMobile: true },
     "en el móvil.",
     { br: true },
-    { soft: "Y está en orden." },
+    { soft: "Y se ordena sola." },
     { illustration: "perroMovil", height: "1.48em" },
   ] as HeadlinePart[],
   subtitle:
