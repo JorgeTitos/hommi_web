@@ -11,12 +11,13 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 const description =
   "Escrituras, facturas, garantías, gastos y mucho más en un solo sitio. Apúntate a la lista de espera de Hommi.";
 
-// URL pública para que las imágenes de vista previa (Open Graph) tengan dirección absoluta.
-// En Vercel se toma del dominio de producción; en local, de localhost.
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000";
+// Dominio público (canónico): las imágenes de vista previa (Open Graph) y el enlace canónico apuntan aquí.
+// Se puede cambiar con NEXT_PUBLIC_SITE_URL (por ejemplo, para probar en un dominio de Vercel).
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.hommi.es";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
   title: BRAND_TITLE,
   description,
   openGraph: {

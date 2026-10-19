@@ -20,7 +20,7 @@ export function SocialProof() {
           ))}
         </div>
         <p className="m-0 mt-0.5 text-[15px] leading-[22px] text-ink-soft">
-          <span className="font-semibold text-ink">{proof.count}</span> {proof.text}
+          {proof.lead} <span className="font-semibold text-ink">{proof.count}</span> {proof.text}
         </p>
       </div>
     </div>
