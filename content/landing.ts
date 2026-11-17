@@ -6,13 +6,12 @@ export const logo = { src: "/brand/hommi-logo.png", width: 512, height: 512 };
 
 // ---------------------------------------------------------------- Ilustraciones (SVG exportados del Figma)
 export type IllustrationKey =
-  | "hamaca" | "documento" | "lavadora" | "calendario" | "casa"
+  | "documento" | "lavadora" | "calendario" | "casa"
   | "movil" | "calendarioGrande" | "factura"
   | "propiedad" | "hipoteca" | "seguros" | "equipos" | "gastos" | "vale";
 
 // Tamaños en px a 1440 (los del Figma). El alto y el ancho se usan solo para reservar el espacio.
 export const illustrations: Record<IllustrationKey, { src: string; width: number; height: number }> = {
-  hamaca: { src: "/illustrations/v2/hamaca.svg", width: 637, height: 377 },
   documento: { src: "/illustrations/v2/doc.svg", width: 56, height: 62 },
   lavadora: { src: "/illustrations/v2/washer.svg", width: 47, height: 62 },
   calendario: { src: "/illustrations/v2/calendar.svg", width: 81, height: 62 },

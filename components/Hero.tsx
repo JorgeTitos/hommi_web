@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { avatars, hero, illustrations } from "@/content/landing";
+import { avatars, hero } from "@/content/landing";
 import { HeroNav } from "./HeroNav";
 import { HERO_INPUT_ID, WaitlistForm } from "./WaitlistForm";
 
@@ -23,7 +23,6 @@ function Proof() {
 }
 
 export function Hero() {
-  const h = illustrations.hamaca;
   return (
     <section className="p-3 lg:p-6">
       <div className="relative flex flex-col overflow-hidden rounded-[28px] bg-white lg:h-[clamp(640px,calc(100svh-48px),788px)] lg:rounded-[24px]">
@@ -43,14 +42,23 @@ export function Hero() {
           </div>
           {/* Ilustración: en escritorio se sale a propósito por el borde derecho de la tarjeta */}
           <div className="px-4 py-8 lg:static lg:p-0">
+            {/* Animada (webp en bucle). Con «reducir movimiento» se cambia por la versión fija en SVG. */}
             <Image
-              src={h.src}
-              width={h.width}
-              height={h.height}
+              src="/illustrations/v2/hamaca.webp"
+              width={1280}
+              height={720}
               alt="Una persona descansando en una hamaca, sin preocuparse por los papeles de su casa"
               unoptimized
               priority
-              className="h-auto w-full lg:absolute lg:top-1/2 lg:right-auto lg:left-[54.67%] lg:w-[50.4%] lg:max-w-none lg:-translate-y-1/2"
+              className="hamaca-anim h-auto w-full lg:absolute lg:top-1/2 lg:right-auto lg:left-[53%] lg:w-[46%] lg:max-w-none lg:-translate-y-1/2"
+            />
+            <Image
+              src="/illustrations/v2/hamaca-fija.webp"
+              width={1280}
+              height={720}
+              alt="Una persona descansando en una hamaca, sin preocuparse por los papeles de su casa"
+              unoptimized
+              className="hamaca-static hidden h-auto w-full lg:absolute lg:top-1/2 lg:right-auto lg:left-[53%] lg:w-[46%] lg:max-w-none lg:-translate-y-1/2"
             />
           </div>
         </div>

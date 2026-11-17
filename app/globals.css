@@ -52,6 +52,8 @@ body {
 
 /* Movimiento reducido: sin desplazamientos, sin bucles y sin secciones fijadas (sticky). */
 @media (prefers-reduced-motion: reduce) {
+  .hamaca-anim { display: none; }
+  .hamaca-static { display: block; }
   html { scroll-behavior: auto; }
   .reveal, .enter { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
   /* «Qué es Hommi»: sin sticky y con el texto entero en tinta */
