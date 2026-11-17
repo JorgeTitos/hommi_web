@@ -1,16 +1,21 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-/** Aparición suave al entrar en pantalla. Sin JS o con prefers-reduced-motion, se ve directamente. */
+/**
+ * Aparición al hacer scroll (Figma · Aparición): se dispara cuando el 15 % del bloque entra en pantalla
+ * y solo una vez. `delay` (ms) escalona los bloques de un mismo módulo. Sin JS o con movimiento reducido
+ * el contenido se ve directamente (ver globals.css).
+ */
 export function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (typeof IntersectionObserver === "undefined") { el.dataset.visible = "true"; return; }
     const io = new IntersectionObserver(
       ([e]) => { if (e.isIntersecting) { setVisible(true); io.disconnect(); } },
-      { rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.15 },
     );
     io.observe(el);
     return () => io.disconnect();

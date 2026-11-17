@@ -1,10 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { BRAND_TITLE } from "@/lib/brand";
 import "./globals.css";
 
-// Fraunces con los ejes SOFT y WONK (fuente variable); se usa siempre en peso 400.
-const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], axes: ["SOFT", "WONK", "opsz"], display: "swap" });
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 
@@ -35,7 +33,7 @@ export const viewport: Viewport = { themeColor: "#F3F1EA" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${fraunces.variable} ${geist.variable} ${geistMono.variable}`}>
+    <html lang="es" className={`${geist.variable} ${geistMono.variable}`}>
       <body>
         <noscript><style>{".reveal{opacity:1!important;transform:none!important}"}</style></noscript>
         {children}

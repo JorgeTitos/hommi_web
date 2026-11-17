@@ -1,43 +1,49 @@
 // Todo el copy y las rutas de imágenes de la landing, en un solo sitio.
 // Para cambiar un texto o una imagen, edita este archivo; no hace falta tocar los componentes.
-// Las pantallas del iPhone se cambian sustituyendo el archivo de /public/mockups/ (mismo nombre).
-
-import type { HeadlinePart } from "@/components/HeadlineIllustrated";
-
-export type Illustration = { src: string; width: number; height: number; alt: string };
-export type PastelColor = "cielo" | "mantequilla" | "rosa" | "melocoton";
-
-// ---------------------------------------------------------------- Ilustraciones
-export const illustrations = {
-  perroAgobiado: { src: "/illustrations/perro-agobiado.png", width: 439, height: 421, alt: "Un perro agobiado entre facturas y una calculadora" },
-  perroAlquilando: { src: "/illustrations/perro-alquilando.png", width: 486, height: 375, alt: "Un perro con las llaves junto a una casa" },
-  perroMovil: { src: "/illustrations/perro-movil.png", width: 453, height: 348, alt: "Un perro señalando una casa en la pantalla del móvil" },
-  perroVenta: { src: "/illustrations/perro-venta.png", width: 540, height: 360, alt: "Un perro feliz saludando junto a su casa" },
-  perroPareja: { src: "/illustrations/perro-pareja.png", width: 524, height: 345, alt: "Una pareja de perros contentos" },
-  perroTranquilo: { src: "/illustrations/perro-tranquilo.png", width: 479, height: 422, alt: "Un perro tranquilo sentado" },
-  perroPortatil: { src: "/illustrations/perro-portatil.png", width: 638, height: 379, alt: "Un perro buscando algo en su portátil" },
-  perroLlaves: { src: "/illustrations/perro-llaves.png", width: 545, height: 410, alt: "Un perro feliz con un llavero en forma de casa" },
-  perroDescansando: { src: "/illustrations/perro-descansando.png", width: 581, height: 399, alt: "Un perro durmiendo en su cama" },
-} satisfies Record<string, Illustration>;
+// Las capturas del móvil están en /public/mockups/v2/ (se cambian sustituyendo el archivo con el mismo nombre).
 
 export const logo = { src: "/brand/hommi-logo.png", width: 512, height: 512 };
 
-// ---------------------------------------------------------------- Mockups
-// iPhone con marco incluido (exportados del Figma, a 2x). Para cambiarlos, sustituye el archivo en /public/mockups/.
-// Se sirven tal cual (sin recomprimir) para conservar la nitidez.
-export const mockups = {
-  hero: { src: "/mockups/hero-phone.png", width: 659, height: 1271, alt: "Pantalla de inicio de Hommi: «Todo en orden», con accesos rápidos y próximos vencimientos" },
-  cta: { src: "/mockups/cta-phone.png", width: 592, height: 1142, alt: "Pantalla de inicio de Hommi con «Todo en orden»" },
+// ---------------------------------------------------------------- Ilustraciones (SVG exportados del Figma)
+export type IllustrationKey =
+  | "hamaca" | "documento" | "lavadora" | "calendario" | "casa"
+  | "movil" | "calendarioGrande" | "factura"
+  | "propiedad" | "hipoteca" | "seguros" | "equipos" | "gastos" | "vale";
+
+// Tamaños en px a 1440 (los del Figma). El alto y el ancho se usan solo para reservar el espacio.
+export const illustrations: Record<IllustrationKey, { src: string; width: number; height: number }> = {
+  hamaca: { src: "/illustrations/v2/hamaca.svg", width: 637, height: 377 },
+  documento: { src: "/illustrations/v2/doc.svg", width: 56, height: 62 },
+  lavadora: { src: "/illustrations/v2/washer.svg", width: 47, height: 62 },
+  calendario: { src: "/illustrations/v2/calendar.svg", width: 81, height: 62 },
+  casa: { src: "/illustrations/v2/house.svg", width: 80, height: 62 },
+  movil: { src: "/illustrations/v2/phoneman.svg", width: 220, height: 189 },
+  calendarioGrande: { src: "/illustrations/v2/calendarbig.svg", width: 195, height: 170 },
+  factura: { src: "/illustrations/v2/invoice.svg", width: 186, height: 170 },
+  propiedad: { src: "/illustrations/v2/propiedad.svg", width: 143, height: 104 },
+  hipoteca: { src: "/illustrations/v2/hipoteca.svg", width: 121, height: 104 },
+  seguros: { src: "/illustrations/v2/seguros.svg", width: 114, height: 104 },
+  equipos: { src: "/illustrations/v2/equipos.svg", width: 137, height: 104 },
+  gastos: { src: "/illustrations/v2/gastos.svg", width: 128, height: 104 },
+  vale: { src: "/illustrations/v2/vale.svg", width: 116, height: 104 },
 };
+
+export const avatars = [
+  { src: "/illustrations/v2/mujer.svg", width: 36, height: 34 },
+  { src: "/illustrations/v2/hombre.svg", width: 36, height: 34 },
+  { src: "/illustrations/v2/mujer.svg", width: 36, height: 34 },
+  { src: "/illustrations/v2/hombre.svg", width: 36, height: 34 },
+];
 
 // ---------------------------------------------------------------- Navegación
 export const nav = {
   links: [
-    { label: "Cómo funciona", href: "#como-funciona" },
-    { label: "Beneficios", href: "#beneficios" },
+    { label: "Qué es", href: "#que-es" },
+    { label: "Cómo funciona", href: "#dentro" },
     { label: "Preguntas", href: "#preguntas" },
   ],
   cta: "Unirme a la lista",
+  ctaShort: "Unirme",
 };
 
 // ---------------------------------------------------------------- Lista de espera
@@ -46,9 +52,9 @@ export const waitlist = {
   placeholder: "tu@email.com",
   button: "Apuntarme",
   sending: "Apuntándote…",
-  heroNote: "Te avisaremos cuando abramos.",
-  ctaNote: "Solo para avisarte cuando abramos.",
-  success: "Estás dentro. Te escribimos cuando abramos.",
+  heroNote: "Te avisamos cuando abramos. Nada más.",
+  ctaNote: "Un solo email cuando abramos. Nada más.",
+  success: "Listo. Te avisamos cuando abramos.",
   duplicate: "Ya estabas en la lista. Te avisaremos igual.",
   invalid: "Revisa el email, parece que falta algo.",
   error: "No hemos podido apuntarte. Prueba otra vez en un momento.",
@@ -56,83 +62,114 @@ export const waitlist = {
 
 // ---------------------------------------------------------------- Hero
 export const hero = {
-  eyebrow: "lista de espera abierta",
-  // Titular: la segunda línea va en ink-soft y lleva la ilustración al final.
-  headline: [
-    "Tu casa cabe",
-    { br: true },
-    "en el móvil.",
-  ] as HeadlinePart[],
-  subtitle:
-    "Escrituras, facturas, garantías, gastos y mucho más en un solo sitio. Le haces una foto a un papel y Hommi lo ordena solo.",
-  // Prueba social bajo el formulario: avatares (perros de la marca), 5 estrellas y un texto.
-  // TODO: confirmar que la cifra es cierta antes de publicar (no es una estimación ni la de la encuesta).
-  proof: {
-    count: "+50",
-    text: "propietarios ya en la lista de espera",
-    stars: 5,
-    avatars: ["/avatars/avatar-1.png", "/avatars/avatar-2.png", "/avatars/avatar-3.png", "/avatars/avatar-4.png", "/avatars/avatar-5.png"],
-  },
+  eyebrow: "Lista de espera abierta",
+  headline: ["Tu casa cabe", "en el móvil."],
+  subtitle: "Escrituras, hipoteca, seguros, equipos y gastos. Todo lo que rodea a tu casa, en un solo sitio y siempre a mano.",
+  proof: { count: "+48", text: "Diseñado junto a más de 50 propietarios." },
 };
 
-// ---------------------------------------------------------------- Momentos
-export const moments = {
-  eyebrow: "cuándo lo vas a agradecer",
-  title: "Para cuando lo necesites, tienes Hommi.",
+// ---------------------------------------------------------------- Qué es Hommi (texto que se revela con el scroll)
+export type QueEsToken = string | { icon: "documento" | "lavadora" | "calendario" | "casa" };
+export const queEs = {
+  id: "que-es",
+  eyebrow: "¿Qué es Hommi?",
+  tokens: [
+    "Hommi", "guarda", "en", "un", "solo", "sitio", { icon: "documento" },
+    "las", "escrituras,", "los", "recibos,", { icon: "lavadora" },
+    "las", "garantías", "de", "tus", "equipos,", { icon: "calendario" },
+    "lo", "que", "pagas", "cada", "mes", { icon: "casa" },
+    "y", "lo", "que", "ya", "es", "tuyo.", "A", "mano", "cuando", "lo", "necesitas.",
+  ] as QueEsToken[],
+};
+
+// ---------------------------------------------------------------- En el día a día
+export const diaADia = {
+  eyebrow: "En el día a día",
+  title: "Menos que recordar,\nmenos que buscar.",
   cards: [
-    { color: "cielo", title: "Cuando vendes.", text: "El comprador, el notario y el banco te piden lo mismo. Lo tienes todo en un enlace.", illustration: "perroAlquilando", size: [151, 129] },
-    { color: "mantequilla", title: "Cuando algo se rompe.", text: "La factura de la caldera y su garantía, en el móvil, así el técnico no espera.", illustration: "perroAgobiado", size: [135, 135] },
-    { color: "rosa", title: "Cuando alquilas.", text: "Certificado energético, inventario y recibos, listos para compartir.", illustration: "perroVenta", size: [168, 122] },
-  ] as Array<{ color: PastelColor; title: string; text: string; illustration: keyof typeof illustrations; size: [number, number] }>,
-};
-
-// ---------------------------------------------------------------- Cómo funciona
-export const how = {
-  id: "como-funciona",
-  eyebrow: "así funciona",
-  title: "Tú haces la foto.\nHommi hace el resto.",
-  steps: [
-    { n: "01", title: "Hazle una foto al papel.", text: "Sin escanear ni rellenar nada. También puedes subir un PDF o reenviar el email donde te llegó." },
-    { n: "02", title: "Hommi lo ordena por ti.", text: "Sabe qué es, apunta fechas e importes y lo guarda en su sitio. Y te avisa antes de que caduque." },
-    { n: "03", title: "Lo encuentras en segundos.", text: "Escribe «caldera» y aparecen la factura, la garantía y el manual, todo junto." },
+    {
+      illustration: "movil" as IllustrationKey,
+      title: "La garantía, a mano cuando hace falta",
+      text: "Si la lavadora falla, encuentra su factura, garantía y modelo en un mismo sitio. La información que necesitas para dar el siguiente paso.",
+    },
+    {
+      illustration: "calendarioGrande" as IllustrationKey,
+      title: "Los vencimientos, sin tener que recordarlo todo",
+      text: "Seguros, garantías, revisiones… Recibe avisos de las fechas importantes de tu casa y decide qué hacer con tiempo.",
+    },
+    {
+      illustration: "factura" as IllustrationKey,
+      title: "Los gastos de casa, juntos y claros",
+      text: "Luz, agua, seguros, IBI… Reúne tus gastos y consulta cuánto te cuesta tu casa, sin ir saltando de una factura a otra.",
+    },
   ],
 };
 
-// ---------------------------------------------------------------- Y además
-export const extras = {
-  id: "beneficios",
-  eyebrow: "además",
-  title: "Pensado para que no tengas que preocuparte por ello.",
-  // Orden de lectura = orden de las tarjetas en el mosaico (ver components/Extras.tsx). `color` solo tiñe los textos.
-  items: [
-    { title: "Se ordena solo", text: "Nada de carpetas que mantener.", color: "cielo", illustration: "perroDescansando" },
-    { title: "Desde el móvil", text: "Hommi va contigo, no en un cajón.", color: "mantequilla", illustration: "perroMovil" },
-    { title: "Historial de reformas", text: "Qué se hizo, cuándo y cuánto costó.", color: "mantequilla", illustration: "perroAgobiado" },
-    { title: "Búsqueda rápida", text: "Escribe lo que necesites y aparece.", color: "rosa", illustration: "perroPortatil" },
-    { title: "Tu hogar compartido", text: "Con tu pareja o inquilino.", color: "melocoton", illustration: "perroPareja" },
-    { title: "Tu patrimonio y rentabilidad", text: "Qué vale tu casa, cuánto costó y qué falta por pagar.", color: "mantequilla", illustration: "perroTranquilo" },
-    { title: "Tu casa es tuya y tus datos también.", text: "Tú decides qué compartes y con quién.", color: "mantequilla", illustration: "perroLlaves" },
-  ] as Array<{ title: string; text: string; color: PastelColor; illustration: keyof typeof illustrations }>,
+// ---------------------------------------------------------------- Dentro de Hommi
+export type ScreenKey = "inicio" | "valor" | "docs";
+export const dentro = {
+  id: "dentro",
+  eyebrow: "Dentro de Hommi",
+  title: "Abres la app\ny lo ves todo.",
+  steps: [
+    {
+      n: "01",
+      title: "Tus próximos días",
+      text: "IBI, comunidad, seguro del hogar. Lo que toca pagar, ordenado por fecha, para que nada te pille por sorpresa.",
+      screen: "inicio" as ScreenKey,
+      alt: "Pantalla de inicio de Hommi con el mapa de la casa y los próximos vencimientos",
+    },
+    {
+      n: "02",
+      title: "Lo que ya es tuyo",
+      text: "Lo que pagaste por tu casa, lo que te queda de hipoteca y lo que gastas cada mes, de un vistazo.",
+      screen: "valor" as ScreenKey,
+      alt: "Pantalla de Hommi con lo que ya es tuyo (97.000 €) y los gastos de cada mes",
+    },
+    {
+      n: "03",
+      title: "Todos tus papeles, en orden",
+      text: "Propiedad, hipoteca, seguro y reformas, cada cosa en su carpeta. Y las facturas y garantías de tus equipos, junto a cada uno.",
+      screen: "docs" as ScreenKey,
+      alt: "Pantalla de Hommi con las carpetas de documentos y los últimos añadidos",
+    },
+  ],
 };
 
-// ---------------------------------------------------------------- Preguntas
+// ---------------------------------------------------------------- Todo lo que rodea a tu casa
+export const todo = {
+  eyebrow: "Todo en un sitio",
+  title: "Mucho más\nque papeles.",
+  items: [
+    { title: "Tu propiedad", text: "Escrituras, nota simple, IBI y reformas. Cada papel en su carpeta.", illustration: "propiedad" as IllustrationKey },
+    { title: "Tu hipoteca", text: "El préstamo, la cuota de cada mes y cuánto de tu casa ya es tuyo.", illustration: "hipoteca" as IllustrationKey },
+    { title: "Tus seguros", text: "La póliza del hogar y cuándo se renueva, sin tener que buscarla.", illustration: "seguros" as IllustrationKey },
+    { title: "Tus equipos", text: "La caldera, la lavadora, el aire. Con su factura, su manual y su garantía.", illustration: "equipos" as IllustrationKey },
+    { title: "Tus gastos", text: "IBI, comunidad, luz o seguro. Lo que te cuesta tu casa cada mes.", illustration: "gastos" as IllustrationKey },
+    { title: "Lo que vale", badge: "Próximamente", text: "Una estimación orientativa de lo que vale tu casa hoy.", illustration: "vale" as IllustrationKey },
+  ],
+};
+
+// ---------------------------------------------------------------- Preguntas (acordeón; todas cerradas por defecto)
 export const faq = {
   id: "preguntas",
-  eyebrow: "preguntas",
-  title: "Preguntas frecuentes",
-  // Todas se muestran abiertas.
+  eyebrow: "Antes de apuntarte",
+  title: "Preguntas\nfrecuentes",
   items: [
-    { q: "¿Qué es Hommi?", a: "Es la APP para tener tu casa en el móvil: Documentos, equipos, garantías, gastos, valor y mucho más." },
-    { q: "¿Cuándo sale?", a: "Estamos terminando la primera versión. Apúntate a la lista de espera para ser el primero en probarla." },
-    { q: "¿Cuánto cuesta?", a: "Tener tu casa en Hommi no cuesta nada. Apúntate a la lista de espera para tener todos los detalles." },
-    { q: "¿Qué hacéis con mi email?", a: "Solo lo usamos para avisarte del lanzamiento. No lo compartimos con nadie y puedes pedir que lo borremos cuando quieras." },
+    { q: "¿Qué es Hommi?", a: "Una app para tener tu casa en el móvil: escrituras, hipoteca, seguros, equipos, gastos y lo que ya es tuyo, en un solo sitio." },
+    { q: "¿Qué puedo guardar?", a: "Escrituras, nota simple, IBI, recibos, la póliza del seguro, la hipoteca, las reformas y las facturas, manuales y garantías de tus equipos. Haz una foto o sube un PDF." },
+    { q: "¿Tengo que subirlo todo de golpe?", a: "No. Empieza por lo que tengas a mano y ve añadiendo el resto cuando lo encuentres o cuando llegue un recibo nuevo." },
+    { q: "¿Mis datos están seguros?", a: "Las conexiones van cifradas, solo tú ves tu casa y puedes borrar tu cuenta, con todo lo que hay dentro, cuando quieras." },
+    { q: "¿Cuándo sale?", a: "Estamos terminando la primera versión. Apúntate a la lista y serás de los primeros en probarla." },
+    { q: "¿Funciona en Android?", a: "De momento, solo en iPhone. Android llegará más adelante; si te apuntas, te avisamos." },
+    { q: "¿Cuánto cuesta?", a: "Probarla es gratis. Si más adelante hay planes de pago, te lo contaremos antes y con calma." },
   ],
 };
 
 // ---------------------------------------------------------------- CTA final
 export const finalCta = {
-  headline: ["Pon tu casa", { br: true }, "en orden"] as HeadlinePart[],
-  text: "Déjanos tu email y te avisamos cuando abramos.",
+  title: "Tu casa en orden",
+  text: "Apúntate y te avisamos cuando abramos.",
 };
 
 // ---------------------------------------------------------------- Footer
@@ -142,16 +179,13 @@ export const footer = {
     {
       title: "Producto",
       links: [
-        { label: "Cómo funciona", href: "#como-funciona" },
-        { label: "Beneficios", href: "#beneficios" },
-        { label: "Preguntas", href: "#preguntas" },
+        { label: "Qué es", href: "/#que-es" },
+        { label: "Cómo funciona", href: "/#dentro" },
+        { label: "Preguntas", href: "/#preguntas" },
       ],
     },
-    {
-      title: "Contacto",
-      links: [{ label: "hola@hommi.es", href: "mailto:hola@hommi.es" }],
-    },
+    { title: "Legal", links: [{ label: "Privacidad", href: "/privacidad" }] },
+    { title: "Contacto", links: [{ label: "hola@hommi.es", href: "mailto:hola@hommi.es", muted: true }] },
   ],
   copyright: "© 2026 Hommi",
-  // TODO: redes sociales (de momento no hay)
 };

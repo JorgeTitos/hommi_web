@@ -1,23 +1,23 @@
-import { Extras } from "@/components/Extras";
-import { Faq } from "@/components/Faq";
-import { FinalCta } from "@/components/FinalCta";
+import { CtaFinal } from "@/components/CtaFinal";
+import { Dentro } from "@/components/Dentro";
+import { DiaADia } from "@/components/DiaADia";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
-import { HowItWorks } from "@/components/HowItWorks";
-import { Moments } from "@/components/Moments";
-import { Nav } from "@/components/Nav";
+import { Preguntas } from "@/components/Preguntas";
+import { QueEs } from "@/components/QueEs";
+import { TodoEnUnSitio } from "@/components/TodoEnUnSitio";
 
 export default function Home() {
   return (
     <>
-      <Nav />
       <main>
         <Hero />
-        <Moments />
-        <HowItWorks />
-        <Extras />
-        <Faq />
-        <FinalCta />
+        <QueEs />
+        <DiaADia />
+        <Dentro />
+        <TodoEnUnSitio />
+        <Preguntas />
+        <CtaFinal />
       </main>
       <Footer />
     </>

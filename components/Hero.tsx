@@ -1,41 +1,58 @@
 import Image from "next/image";
-import { hero, mockups, waitlist } from "@/content/landing";
-import { HeadlineIllustrated } from "./HeadlineIllustrated";
-import { HERO_INPUT_ID } from "./Nav";
-import { SocialProof } from "./SocialProof";
-import { WaitlistInput } from "./WaitlistInput";
+import { avatars, hero, illustrations } from "@/content/landing";
+import { HeroNav } from "./HeroNav";
+import { HERO_INPUT_ID, WaitlistForm } from "./WaitlistForm";
 
-/*
- * Hero en dos tarjetas (Figma): a la izquierda una tarjeta rosa con el texto, abajo del todo, y a la derecha una
- * tarjeta blanca con el iPhone centrado. 680 + 16 + 616 px dentro de 1312 px; la altura llena la pantalla (menos el menú de 88 px y 24 px abajo). Entre el menú y la tarjeta quedan 24 px.
- * En móvil y tablet las tarjetas se apilan.
- */
-export function Hero() {
+const delay = (ms: number) => ({ animationDelay: `${ms}ms` });
+
+/** Avatares solapados + «+48» + frase. Mismo bloque en escritorio (en fila) y móvil (en columna). */
+function Proof() {
   return (
-    <section className="wrap-wide pt-3 pb-4 md:pb-6 md:pt-0">
-      <div className="grid gap-4 lg:h-[max(640px,calc(100svh-7rem))] lg:grid-cols-[680fr_616fr]">
-        <div className="flex flex-col justify-end rounded-[24px] bg-pastel-rosa p-6 pt-14 md:p-8 lg:pt-8">
-          <div className="flex flex-col gap-8 md:gap-10">
-            <div className="flex flex-col gap-8 md:gap-10">
-              <p className="t-eyebrow t-eyebrow-hero m-0">{hero.eyebrow}</p>
-              <div className="flex flex-col gap-6">
-                <div className="flex flex-col gap-4">
-                  <HeadlineIllustrated as="h1" parts={hero.headline} className="t-display-xl t-hero" />
-                  <p className="m-0 max-w-[560px] text-[19px] leading-[30px] text-on-rosa-soft">{hero.subtitle}</p>
-                </div>
-                <WaitlistInput source="hero" inputId={HERO_INPUT_ID} tone="rosa" note={waitlist.heroNote} />
-              </div>
-            </div>
-            <SocialProof ring="ring-pastel-rosa" />
-          </div>
-        </div>
+    <div className="flex flex-col items-center gap-3 lg:flex-row lg:gap-3">
+      <div className="flex -space-x-2.5" aria-hidden>
+        {avatars.map((a, i) => (
+          <span key={i} className="relative h-9 w-9 overflow-hidden rounded-full border-2 border-white bg-paper-deep">
+            <Image src={a.src} width={a.width} height={a.height} alt="" unoptimized className="absolute top-0.5 left-0 h-[34px] w-9 max-w-none" />
+          </span>
+        ))}
+        <span className="relative flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-ink text-[11px] font-semibold text-on-ink">{hero.proof.count}</span>
+      </div>
+      <p className="text-center text-[14px] leading-5 text-ink-muted lg:text-left">{hero.proof.text}</p>
+    </div>
+  );
+}
 
-        <div className="flex items-center justify-center overflow-hidden rounded-[24px] bg-card px-6 py-8 lg:p-0">
-          <Image
-            src={mockups.hero.src} width={mockups.hero.width} height={mockups.hero.height} alt={mockups.hero.alt}
-            sizes="(min-width: 1024px) 330px, 300px" unoptimized priority
-            className="h-auto w-[min(100%,300px)] lg:h-[80.6%] lg:w-auto"
-          />
+export function Hero() {
+  const h = illustrations.hamaca;
+  return (
+    <section className="p-3 lg:p-6">
+      <div className="relative flex flex-col overflow-hidden rounded-[28px] bg-white lg:h-[clamp(640px,calc(100svh-48px),788px)] lg:rounded-[24px]">
+        <HeroNav />
+        <div className="relative flex flex-1 flex-col lg:mx-16 lg:mt-16">
+          {/* Texto */}
+          <div className="flex flex-col px-5 pt-10 pb-6 lg:w-[52%] lg:flex-1 lg:justify-center lg:px-0 lg:py-0">
+            <p className="eyebrow enter" style={delay(0)}>{hero.eyebrow}</p>
+            <h1 className="enter mt-4 text-[42px] leading-[46px] font-semibold tracking-[-0.03em] lg:mt-10 lg:text-[clamp(44px,4.72vw,68px)] lg:leading-[1.03] lg:tracking-[-0.02em]" style={delay(80)}>
+              {hero.headline.map((l, i) => <span key={i} className="block">{l}</span>)}
+            </h1>
+            <p className="enter mt-3 max-w-[560px] text-[17px] leading-[26px] text-ink-muted lg:mt-4 lg:text-[19px] lg:leading-[30px]" style={delay(160)}>{hero.subtitle}</p>
+            <div className="enter mt-6" style={delay(240)}>
+              <WaitlistForm source="hero" inputId={HERO_INPUT_ID} variant="hero" />
+            </div>
+            <div className="enter mt-6 lg:mt-10" style={delay(320)}><Proof /></div>
+          </div>
+          {/* Ilustración: en escritorio se sale a propósito por el borde derecho de la tarjeta */}
+          <div className="px-4 py-8 lg:static lg:p-0">
+            <Image
+              src={h.src}
+              width={h.width}
+              height={h.height}
+              alt="Una persona descansando en una hamaca, sin preocuparse por los papeles de su casa"
+              unoptimized
+              priority
+              className="h-auto w-full lg:absolute lg:top-1/2 lg:right-auto lg:left-[54.67%] lg:w-[50.4%] lg:max-w-none lg:-translate-y-1/2"
+            />
+          </div>
         </div>
       </div>
     </section>
