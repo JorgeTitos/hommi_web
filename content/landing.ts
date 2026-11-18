@@ -116,7 +116,7 @@ export const dentro = {
       title: "Tus próximos días",
       text: "IBI, comunidad, seguro del hogar. Lo que toca pagar, ordenado por fecha, para que nada te pille por sorpresa.",
       screen: "inicio" as ScreenKey,
-      alt: "Pantalla de inicio de Hommi con el mapa de la casa y los próximos vencimientos",
+      alt: "Pantalla de inicio de Hommi con los accesos a tu casa, equipos y gastos, y los próximos pagos",
     },
     {
       n: "02",
@@ -130,7 +130,7 @@ export const dentro = {
       title: "Todos tus papeles, en orden",
       text: "Propiedad, hipoteca, seguro y reformas, cada cosa en su carpeta. Y las facturas y garantías de tus equipos, junto a cada uno.",
       screen: "docs" as ScreenKey,
-      alt: "Pantalla de Hommi con las carpetas de documentos y los últimos añadidos",
+      alt: "Pantalla de Hommi con las carpetas de documentos y todos tus papeles",
     },
   ],
 };

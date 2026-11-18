@@ -66,7 +66,7 @@ export function Preguntas() {
         {/* El mockup solo en escritorio; entra con la aparición global y no se mueve */}
         <div className="hidden w-[275px] shrink-0 lg:block">
           <Reveal className="-ml-[27px] -mt-5">
-            <Phone screens={["inicio"]} width={329} alt="Pantalla de inicio de Hommi" />
+            <Phone screens={["inicio"]} width={329} alt="Pantalla de inicio de Hommi con los accesos a tu casa y los próximos pagos" />
           </Reveal>
         </div>
       </div>
