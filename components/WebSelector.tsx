@@ -1,8 +1,8 @@
 "use client";
 import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { webSelector } from "@/content/empresas";
 import { useDemoModal } from "./DemoModalProvider";
 
@@ -15,12 +15,31 @@ const EASE = [0.22, 1, 0.36, 1] as const;
  */
 export function WebSelector() {
   const pathname = usePathname();
+  const router = useRouter();
+  const goTop = useRef(false); // true cuando el cambio de página lo ha pedido el selector
   const reduce = useReducedMotion();
   const { open: modalOpen } = useDemoModal();
   const [footerVisible, setFooterVisible] = useState(false);
   const [entered, setEntered] = useState(false); // el retraso de 600 ms es solo para la primera entrada
 
   const active = pathname === "/empresas" ? "empresas" : pathname === "/" ? "particulares" : null;
+
+  // Al cambiar de web con el selector se llega siempre al principio (hero) de la página nueva. Next decide solo si hace scroll y,
+  // con scroll-behavior: smooth en la página, a veces acababa en el footer o a medias. Se desactiva el suyo y se hace aquí,
+  // sin animación y antes de que se pinte la página nueva. El botón Atrás del navegador sigue restaurando su posición.
+  useLayoutEffect(() => {
+    if (!goTop.current) return;
+    goTop.current = false;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+
+  function onSelect(e: React.MouseEvent<HTMLAnchorElement>, href: string, isActive: boolean) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // abrir en pestaña nueva, etc.
+    e.preventDefault();
+    if (isActive) { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); return; }
+    goTop.current = true;
+    router.push(href, { scroll: false });
+  }
 
   useEffect(() => {
     if (!active || typeof IntersectionObserver === "undefined") return;
@@ -57,6 +76,7 @@ export function WebSelector() {
                 key={o.id}
                 href={o.href}
                 aria-current={on ? "page" : undefined}
+                onClick={(e) => onSelect(e, o.href, on)}
                 className={`relative flex h-11 w-[127px] items-center justify-center rounded-full text-[16px] leading-[22px] font-medium whitespace-nowrap transition-colors duration-200 focus-visible:outline-paper lg:w-[148px] ${on ? "text-ink" : "text-on-ink/72 hover:text-on-ink"}`}
               >
                 {on && (
