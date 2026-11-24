@@ -247,12 +247,13 @@ export const demoModal = {
     progress: "Paso 1 de 2",
     subtitle: "Primero, ¿a qué se dedica tu empresa?",
     options: [
-      { value: "promotora" as SectorValue, label: "Promotora o constructora" },
-      { value: "inmobiliaria" as SectorValue, label: "Inmobiliaria o gestora" },
-      { value: "servicios" as SectorValue, label: "Servicios del hogar" },
-      { value: "otro" as SectorValue, label: "Otro" },
+      { value: "promotora" as SectorValue, label: "Promotora o constructora", hint: "Obra nueva y entrega de viviendas" },
+      { value: "inmobiliaria" as SectorValue, label: "Inmobiliaria o gestora", hint: "Alquiler y gestión de viviendas" },
+      { value: "servicios" as SectorValue, label: "Servicios del hogar", hint: "Energía, seguros o mantenimiento" },
+      { value: "otro" as SectorValue, label: "Otro", hint: "Cuéntanos a qué os dedicáis" },
     ],
     otherLabel: "¿Cuál es tu sector?",
+    otherPlaceholder: "Escribe tu sector", // TODO copy: el Figma solo trae un ejemplo («Administración de fincas»)
     next: "Continuar",
   },
   step2: {
@@ -268,6 +269,7 @@ export const demoModal = {
       phone: { label: "Teléfono (opcional)", placeholder: "600 000 000" },
     },
     consent: "He leído y acepto la política de privacidad.",
+    consentLink: "política de privacidad", // parte del texto anterior que lleva el enlace a /privacidad
     back: "Atrás",
     submit: "Reservar demo",
   },
@@ -276,6 +278,16 @@ export const demoModal = {
     text: "Te escribimos en menos de 24 h para cerrar el día y la hora de la demo.",
     illustration: "/empresas/ilustraciones/enviado.svg",
   },
+  // TODO copy: el Figma solo da el error de red; estos mensajes de validación son un borrador (el del email es el de la lista de espera).
+  errors: {
+    otherSector: "Cuéntanos a qué se dedica tu empresa.",
+    name: "Escribe tu nombre.",
+    company: "Escribe el nombre de tu empresa.",
+    email: "Revisa el email, parece que falta algo.",
+    phone: "Revisa el teléfono, parece que falta algo.",
+    consent: "Acepta la política de privacidad para continuar.",
+  },
+  privacyHref: "/privacidad",
   networkError: "No hemos podido enviarlo. Prueba otra vez o escríbenos a hola@hommi.es.",
   close: "Cerrar",
 };

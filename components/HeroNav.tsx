@@ -36,7 +36,7 @@ export function HeroNav({ links = nav.links, cta = nav.cta, ctaShort = nav.ctaSh
             <a key={l.href} href={l.href} className="text-[16px] leading-[26px] text-ink-soft hover:text-ink">{l.label}</a>
           ))}
         </nav>
-        <button type="button" onClick={demoOrigin ? () => openDemo(demoOrigin) : goToWaitlist} className="inline-flex h-10 items-center justify-center rounded-full bg-ink px-4 text-[16px] leading-[22px] font-semibold text-on-ink transition-colors hover:bg-ink-soft">
+        <button type="button" onClick={demoOrigin ? () => openDemo(demoOrigin) : goToWaitlist} className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-ink px-3 text-[16px] whitespace-nowrap sm:px-4 leading-[22px] font-semibold text-on-ink transition-colors hover:bg-ink-soft">
           <span className="lg:hidden">{ctaShort}</span>
           <span className="hidden lg:inline">{cta}</span>
         </button>

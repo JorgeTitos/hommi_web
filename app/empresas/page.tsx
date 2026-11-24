@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DemoModal } from "@/components/DemoModal";
 import { Footer } from "@/components/Footer";
 import { ComoFunciona } from "@/components/empresas/ComoFunciona";
 import { FaqEmpresas } from "@/components/empresas/FaqEmpresas";
@@ -43,6 +44,7 @@ export default function Empresas() {
       <div className="bg-paper-deep pb-[88px] lg:pb-[96px]">
         <Footer />
       </div>
+      <DemoModal />
     </>
   );
 }
