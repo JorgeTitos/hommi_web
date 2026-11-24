@@ -181,6 +181,7 @@ export const footer = {
         { label: "Qué es", href: "/#que-es" },
         { label: "Cómo funciona", href: "/#dentro" },
         { label: "Preguntas", href: "/#preguntas" },
+        { label: "Para empresas", href: "/empresas" },
       ],
     },
     { title: "Legal", links: [{ label: "Privacidad", href: "/privacidad" }] },

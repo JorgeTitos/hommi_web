@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { DemoModalProvider } from "@/components/DemoModalProvider";
+import { WebSelector } from "@/components/WebSelector";
 import { BRAND_TITLE } from "@/lib/brand";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" });
@@ -9,12 +12,8 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 const description =
   "Escrituras, facturas, garantías, gastos y mucho más en un solo sitio. Apúntate a la lista de espera de Hommi.";
 
-// Dominio público (canónico): las imágenes de vista previa (Open Graph) y el enlace canónico apuntan aquí.
-// Se puede cambiar con NEXT_PUBLIC_SITE_URL (por ejemplo, para probar en un dominio de Vercel).
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.hommi.es";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
   title: BRAND_TITLE,
   description,
@@ -29,14 +28,18 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: BRAND_TITLE, description },
 };
 
-export const viewport: Viewport = { themeColor: "#F3F1EA" };
+// viewportFit "cover": necesario para que env(safe-area-inset-bottom) funcione en el selector fijo (iPhone).
+export const viewport: Viewport = { themeColor: "#F3F1EA", viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${geist.variable} ${geistMono.variable}`}>
       <body>
         <noscript><style>{".reveal{opacity:1!important;transform:none!important}"}</style></noscript>
-        {children}
+        <DemoModalProvider>
+          {children}
+          <WebSelector />
+        </DemoModalProvider>
       </body>
     </html>
   );
