@@ -105,7 +105,7 @@ function respuesta_(status) {
  * Sheets lo guarda como texto y nunca lo ejecuta como fórmula.
  */
 function guardarDemoEmpresas_(d) {
-  var email = String(d.email || "").trim().toLowerCase();
+  var email = String(d.correo || "").trim().toLowerCase(); // llega como «correo» para que la versión vieja del script no lo confunda con la lista de espera
   var nombre = recortar_(d.nombre);
   var empresa = recortar_(d.empresa);
   if (!email || email.indexOf("@") === -1 || !nombre || !empresa || !d.sector) {
@@ -128,7 +128,9 @@ function guardarDemoEmpresas_(d) {
   var destino = hoja.getRange(hoja.getLastRow() + 1, 1, 1, COLUMNAS_EMPRESAS.length);
   destino.setNumberFormat("@"); // formato texto
   destino.setValues([fila]);
-  return respuesta_("ok");
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "ok", accion: "empresas" }))
+    .setMimeType(ContentService.MimeType.JSON);
 }
 
 /** Texto sin espacios de más y con un máximo de 300 caracteres. */

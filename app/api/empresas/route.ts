@@ -67,7 +67,9 @@ export async function POST(request: NextRequest) {
         sectorOtro: sectorOption.value === "otro" ? sectorOtro : "",
         nombre,
         empresa,
-        email,
+        // «correo» y no «email»: si el Apps Script aún es la versión vieja (solo lista de espera), no reconoce este campo y
+        // responde error en vez de apuntar el email de la demo en la lista de espera.
+        correo: email,
         telefono,
         origen,
         segmento,
@@ -77,7 +79,8 @@ export async function POST(request: NextRequest) {
       cache: "no-store",
     });
     const data = (await res.json()) as { status?: string };
-    if (data.status === "ok") return json("ok");
+    // El script nuevo contesta con «accion: empresas»; cualquier otra respuesta se trata como error.
+    if (data.status === "ok" && (data as { accion?: string }).accion === "empresas") return json("ok");
     console.error("[empresas] Respuesta inesperada del script:", data);
     return json("error", 502);
   } catch (err) {
