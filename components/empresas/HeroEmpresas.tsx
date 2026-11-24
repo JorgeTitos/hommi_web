@@ -46,7 +46,6 @@ function HeroVisual() {
         <Parallax from="top" distance={50} className="absolute top-[130px] left-[285px] w-[300px]">
           <DeliveryCard />
         </Parallax>
-        <Image src="/empresas/ilustraciones/mano-llaves.svg" width={206} height={150} alt="" unoptimized className="hero-hand absolute top-[470px] left-[30px] h-[150px] w-[206px] max-w-none" />
         <Image src="/empresas/ilustraciones/hero-destello.svg" width={18} height={18} alt="" unoptimized className="hero-spark absolute top-[455px] left-[175px] h-[18px] w-[18px]" />
       </div>
 
@@ -59,7 +58,6 @@ function HeroVisual() {
         <Parallax from="top" distance={50} className="absolute top-[120px] right-0 w-[250px]">
           <DeliveryCard className="px-3.5! pt-3.5! pb-4!" />
         </Parallax>
-        <Image src="/empresas/ilustraciones/mano-llaves.svg" width={206} height={150} alt="" unoptimized className="hero-hand absolute bottom-0 left-0 h-[105px] w-auto max-w-none" />
         <Image src="/empresas/ilustraciones/hero-destello.svg" width={18} height={18} alt="" unoptimized className="hero-spark absolute top-[300px] left-0 h-[18px] w-[18px]" />
       </div>
     </>

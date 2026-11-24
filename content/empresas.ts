@@ -47,7 +47,6 @@ export const nav = {
 export const hero = {
   alt: "Pantalla de inicio de Hommi con los próximos pagos de la vivienda", // TODO copy: texto alternativo
   mockup: "/empresas/capturas/hero-inicio.webp",
-  handAlt: "Una mano sujetando unas llaves", // TODO copy: texto alternativo
   eyebrow: "Hommi para empresas",
   title: "Entrega la casa con todo en orden.",
   // TODO validar: «con tu marca» (marca de la empresa dentro de la app).

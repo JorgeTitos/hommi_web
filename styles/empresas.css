@@ -5,13 +5,11 @@
 @keyframes hero-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes hero-card-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
 @keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes hero-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 @keyframes hero-spark { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 .hero-phone { animation: hero-rise 600ms var(--ease-out) both; }
 .hero-card { animation: hero-card-in 500ms var(--ease-out) 300ms both; }
 .hero-row { animation: hero-fade 400ms ease-out both; }   /* retraso escalonado (80 ms) en línea */
 .hero-badge { animation: hero-fade 400ms ease-out 900ms both; } /* la insignia «Al día» aparece al final */
-.hero-hand { transform-origin: 22% 48%; animation: hero-sway 5s ease-in-out infinite; } /* pivote en la muñeca */
 .hero-spark { animation: hero-spark 3s ease-in-out infinite; }
 
 /* ---- 02 · Qué es Hommi: bento ---- */
@@ -47,7 +45,7 @@
 
 /* ---- Movimiento reducido (y sin JavaScript): sin desplazamientos, bucles, sticky ni contadores ---- */
 @media (prefers-reduced-motion: reduce) {
-  .hero-phone, .hero-card, .hero-row, .hero-badge, .hero-hand, .hero-spark { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .hero-phone, .hero-card, .hero-row, .hero-badge, .hero-spark { animation: none !important; opacity: 1 !important; transform: none !important; }
   .queEs-card, .queEs-badge { opacity: 1 !important; transform: none !important; transition: none !important; }
   .queEs-icon, .problema-ill, .piloto-banner, .piloto-fact, .como-fill, .problema-line { transform: none !important; transition: none !important; }
   .piloto-fact { opacity: 1 !important; }
