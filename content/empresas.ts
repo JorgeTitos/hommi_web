@@ -14,7 +14,6 @@ export const metadata = {
   description:
     "Hommi pone en el móvil de tus compradores e inquilinos los documentos, garantías y equipos de su vivienda. Menos carga de postventa y una relación directa con tu cliente después de la entrega.",
   path: "/empresas",
-  imageAlt: "Hommi: tu casa en el móvil", // TODO copy: alt de la imagen para compartir
 };
 
 // ---------------------------------------------------------------- Selector de web (fijo, abajo)

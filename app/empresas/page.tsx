@@ -21,11 +21,9 @@ export const metadata: Metadata = {
     locale: "es_ES",
     type: "website",
     siteName: "Hommi",
-    // Al definir openGraph aquí se pierde la imagen del layout raíz, así que se indica a mano.
-    // TODO: imagen para compartir propia de /empresas (esta es la de la home, de la lista de espera).
-    images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: seo.imageAlt }],
+    // La imagen para compartir es app/empresas/opengraph-image.jpg (1200×630), que Next añade sola.
   },
-  twitter: { card: "summary_large_image", title: seo.title, description: seo.description, images: [{ url: "/twitter-image.jpg", width: 1200, height: 630, alt: seo.imageAlt }] },
+  twitter: { card: "summary_large_image", title: seo.title, description: seo.description },
 };
 
 export default function Empresas() {
