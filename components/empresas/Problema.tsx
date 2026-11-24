@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { problema } from "@/content/empresas";
 import { Reveal } from "../Reveal";
+import { Cifras } from "./Cifras";
 
 /** «Problema»: cabecera centrada, tres tarjetas (una por segmento) y tres cifras con su fuente debajo. */
 export function Problema() {
@@ -32,16 +33,7 @@ export function Problema() {
       </ul>
 
       <div className="mt-12 flex flex-col gap-5 lg:mt-16">
-        <ul className="m-0 grid list-none grid-cols-1 gap-8 p-0 lg:grid-cols-3 lg:gap-6">
-          {problema.figures.map((f) => (
-            <li key={f.text} className="problema-figure border-t border-ink pt-7">
-              <p className="text-[56px] leading-[64px] font-semibold tracking-[-0.02em] text-ink tabular-nums lg:text-[64px] lg:leading-[72px]">
-                <span className="problema-count" data-value={f.value}>{f.value}</span>{f.suffix}
-              </p>
-              <p className="mt-2 text-[17px] leading-[26px] text-ink-soft">{f.text}</p>
-            </li>
-          ))}
-        </ul>
+        <Cifras figures={problema.figures} />
         <p className="text-[14px] leading-5 text-ink-muted">{problema.source}</p>
       </div>
     </section>

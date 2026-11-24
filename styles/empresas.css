@@ -1,0 +1,61 @@
+/* Movimiento de /empresas (Figma · «Notas · para desarrollo»). Todo tranquilo: nada rápido y nada con rebote.
+   Usa --ease-out de globals.css. Con prefers-reduced-motion (y sin JavaScript) todo aparece directamente. */
+
+/* ---- 01 · Hero: visual por capas ---- */
+@keyframes hero-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes hero-card-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hero-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes hero-spark { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.hero-phone { animation: hero-rise 600ms var(--ease-out) both; }
+.hero-card { animation: hero-card-in 500ms var(--ease-out) 300ms both; }
+.hero-row { animation: hero-fade 400ms ease-out both; }   /* retraso escalonado (80 ms) en línea */
+.hero-badge { animation: hero-fade 400ms ease-out 900ms both; } /* la insignia «Al día» aparece al final */
+.hero-hand { transform-origin: 22% 48%; animation: hero-sway 5s ease-in-out infinite; } /* pivote en la muñeca */
+.hero-spark { animation: hero-spark 3s ease-in-out infinite; }
+
+/* ---- 02 · Qué es Hommi: bento ---- */
+.queEs-card { opacity: 0; transform: translateY(12px); }
+.reveal[data-visible="true"] .queEs-card { opacity: 1; transform: none; transition: opacity 500ms var(--ease-out) 400ms, transform 500ms var(--ease-out) 400ms; }
+.queEs-badge { opacity: 0; }
+.reveal[data-visible="true"] .queEs-badge { opacity: 1; transition: opacity 400ms ease-out 900ms; }
+.queEs-icon { transition: transform 500ms var(--ease-out), background-color 200ms ease; }
+.reveal:not([data-visible="true"]) .queEs-icon { transform: scale(0.8); }
+@media (hover: hover) and (min-width: 1024px) { .queEs-tile:hover .queEs-icon { background-color: var(--paper-deep); } }
+
+/* ---- 03 · Problema ---- */
+.problema-ill { transition: transform 500ms var(--ease-out) 100ms; }
+.reveal:not([data-visible="true"]) .problema-ill { transform: translateY(8px); } /* la ilustración entra 8 px más abajo que el texto */
+.problema-line { transition: transform 600ms var(--ease-out); transform-origin: left; }
+.problema-figure[data-armed="true"] .problema-line { transform: scaleX(0); }
+
+/* ---- 05 · Cómo funciona: sticky en escritorio; apilado en móvil, alturas bajas y movimiento reducido ---- */
+.como-desktop { display: none; }
+.como-mobile { display: block; }
+@media (min-width: 1024px) and (min-height: 640px) {
+  .como-desktop { display: block; }
+  .como-mobile { display: none; }
+}
+.como-fill { transition: transform 600ms var(--ease-out); transform-origin: left; }
+
+/* ---- 07 · Piloto ---- */
+.piloto-reveal.reveal { transform: none; } /* el banner solo hace fundido y escala */
+.piloto-banner { transition: transform 500ms var(--ease-out); }
+.reveal:not([data-visible="true"]) .piloto-banner { transform: scale(0.98); }
+.piloto-fact { transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out); }
+.reveal:not([data-visible="true"]) .piloto-fact { opacity: 0; transform: translateY(12px); }
+
+/* ---- Movimiento reducido (y sin JavaScript): sin desplazamientos, bucles, sticky ni contadores ---- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-phone, .hero-card, .hero-row, .hero-badge, .hero-hand, .hero-spark { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .queEs-card, .queEs-badge { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .queEs-icon, .problema-ill, .piloto-banner, .piloto-fact, .como-fill, .problema-line { transform: none !important; transition: none !important; }
+  .piloto-fact { opacity: 1 !important; }
+  .como-desktop { display: none !important; }
+  .como-mobile { display: block !important; }
+}
+@media (scripting: none) {
+  .queEs-card, .queEs-badge, .piloto-fact { opacity: 1 !important; transform: none !important; }
+  .queEs-icon, .problema-ill, .piloto-banner { transform: none !important; }
+  .problema-figure .problema-line, .como-fill { transform: none !important; }
+}

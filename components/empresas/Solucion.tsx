@@ -1,7 +1,8 @@
 "use client";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "motion/react";
 import { isSegmentoId, type SegmentoId, solucion } from "@/content/empresas";
 import { Phone } from "../Phone";
 import { Reveal } from "../Reveal";
@@ -18,9 +19,32 @@ const shown = (on: boolean, extra = "") => `${on ? "visible translate-y-0 opacit
 function SolucionView({ initial }: { initial: SegmentoId }) {
   const [active, setActive] = useState<SegmentoId>(initial);
   const index = solucion.tabs.findIndex((t) => t.id === active);
+  const reduce = useReducedMotion();
+
+  // Rotación automática cada 7 s mientras la persona no toque nada: se para al primer clic o tecla, y se pausa con el ratón o el foco
+  // sobre el panel, con la pestaña oculta o con la sección fuera de pantalla. Con movimiento reducido no rota.
+  const [interacted, setInteracted] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [onScreen, setOnScreen] = useState(false);
+  const section = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = section.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting), { threshold: 0.3 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (reduce || interacted || paused || !onScreen) return;
+    const id = window.setInterval(() => {
+      if (document.hidden) return;
+      setActive((a) => solucion.tabs[(solucion.tabs.findIndex((t) => t.id === a) + 1) % solucion.tabs.length].id);
+    }, 7000);
+    return () => window.clearInterval(id);
+  }, [reduce, interacted, paused, onScreen]);
 
   return (
-    <section id={solucion.id} className="p-3 lg:p-6">
+    <section ref={section} id={solucion.id} className="p-3 lg:p-6">
       <div className="rounded-3xl bg-white px-5 py-12 lg:px-[clamp(40px,8.611vw,124px)] lg:py-32">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-10">
           <header className="flex flex-col gap-3 lg:gap-4">
@@ -29,12 +53,12 @@ function SolucionView({ initial }: { initial: SegmentoId }) {
             <Reveal delay={160}><p className="max-w-[620px] text-[17px] leading-[26px] text-ink-muted lg:text-[19px] lg:leading-[30px]">{solucion.text}</p></Reveal>
           </header>
           <Reveal delay={240}>
-            <Tabs label={solucion.tabsLabel} idPrefix={PREFIX} tabs={tabs} value={active} onChange={setActive} />
+            <Tabs label={solucion.tabsLabel} idPrefix={PREFIX} tabs={tabs} value={active} onChange={setActive} onInteract={() => setInteracted(true)} />
           </Reveal>
         </div>
 
         <Reveal delay={320} className="mx-auto mt-8 max-w-[1440px] lg:mt-12">
-          <div className="flex flex-col gap-8 rounded-[32px] bg-paper p-6 sm:p-10 lg:flex-row lg:items-center lg:gap-16 lg:p-14">
+          <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} className="flex flex-col gap-8 rounded-[32px] bg-paper p-6 sm:p-10 lg:flex-row lg:items-center lg:gap-16 lg:p-14">
             {/* Textos: un panel por segmento, todos en la misma celda */}
             <div className="grid lg:min-w-0 lg:flex-1">
               {solucion.tabs.map((t) => {
