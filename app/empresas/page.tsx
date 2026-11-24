@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
-import { hero, metadata as seo } from "@/content/empresas";
+import { ComoFunciona } from "@/components/empresas/ComoFunciona";
+import { FaqEmpresas } from "@/components/empresas/FaqEmpresas";
+import { HeroEmpresas } from "@/components/empresas/HeroEmpresas";
+import { Piloto } from "@/components/empresas/Piloto";
+import { Problema } from "@/components/empresas/Problema";
+import { QueEsEmpresas } from "@/components/empresas/QueEsEmpresas";
+import { Solucion } from "@/components/empresas/Solucion";
+import { metadata as seo } from "@/content/empresas";
 
 export const metadata: Metadata = {
   title: seo.title,
@@ -24,12 +31,13 @@ export default function Empresas() {
   return (
     <>
       <main>
-        {/* Fase 1: marcador de posición. Las secciones llegan en la fase 2. */}
-        <section className="wrap py-24">
-          <p className="eyebrow">{hero.eyebrow}</p>
-          <h1 className="mt-4 text-[42px] leading-[46px] font-semibold tracking-[-0.03em] lg:text-[68px] lg:leading-[1.03]">{hero.title}</h1>
-          <p className="mt-4 max-w-[560px] text-ink-muted">{hero.subtitle}</p>
-        </section>
+        <HeroEmpresas />
+        <QueEsEmpresas />
+        <Problema />
+        <Solucion />
+        <ComoFunciona />
+        <FaqEmpresas />
+        <Piloto />
       </main>
       {/* Espacio inferior para que el selector fijo no tape el final del footer (Figma: 96 px escritorio, 88 px móvil). */}
       <div className="bg-paper-deep pb-[88px] lg:pb-[96px]">

@@ -14,7 +14,7 @@ const pct = (n: number, of: number) => `${(n / of) * 100}%`;
  * `active` elige cuál se ve (fundido cruzado de 400 ms ease-out); sin `active` se ve la primera.
  */
 export function Phone({ screens, active = 0, width = 329, alt, priority = false, className = "" }: {
-  screens: ScreenKey[]; active?: number; width?: number; alt?: string; priority?: boolean; className?: string;
+  screens: (ScreenKey | (string & {}))[]; active?: number; width?: number; alt?: string; priority?: boolean; className?: string;
 }) {
   return (
     <div className={`relative shrink-0 ${className}`} style={{ width, aspectRatio: "329 / 635" }} role={alt ? "img" : undefined} aria-label={alt} aria-hidden={alt ? undefined : true}>
@@ -23,7 +23,7 @@ export function Phone({ screens, active = 0, width = 329, alt, priority = false,
           return (
             <Image
               key={k}
-              src={SCREENS[k]}
+              src={SCREENS[k as ScreenKey] ?? k}
               width={786}
               height={1700}
               alt=""

@@ -27,6 +27,7 @@ export const webSelector = {
 } as const;
 
 // ---------------------------------------------------------------- Segmentos (?segmento=…)
+export type BadgeTone = "ok" | "warn" | "neutral";
 export type SegmentoId = "promotoras" | "alquiler" | "servicios";
 export const segmentoIds: SegmentoId[] = ["promotoras", "alquiler", "servicios"];
 export const isSegmentoId = (v: string | null | undefined): v is SegmentoId => !!v && (segmentoIds as string[]).includes(v);
@@ -44,6 +45,9 @@ export const nav = {
 
 // ---------------------------------------------------------------- 01 · Hero
 export const hero = {
+  alt: "Pantalla de inicio de Hommi con los próximos pagos de la vivienda", // TODO copy: texto alternativo
+  mockup: "/empresas/capturas/hero-inicio.webp",
+  handAlt: "Una mano sujetando unas llaves", // TODO copy: texto alternativo
   eyebrow: "Hommi para empresas",
   title: "Entrega la casa con todo en orden.",
   // TODO validar: «con tu marca» (marca de la empresa dentro de la app).
@@ -69,7 +73,10 @@ export const queEs = {
   eyebrow: "Qué es Hommi",
   title: "Tu casa en el móvil.",
   text: "Hommi es la app donde cada hogar tiene todo lo de su vivienda: papeles, equipos, gastos y lo que vale. Con Hommi para empresas, tus clientes la reciben ya cargada.",
+  beta: "En beta en iPhone",
   tile: {
+    alt: "Pantalla de Hommi con las carpetas de documentos de la vivienda", // TODO copy: texto alternativo
+    mockup: "/empresas/capturas/bento-documentos.webp",
     eyebrow: "Una sola app",
     title: "Cada vivienda, con su ficha completa desde el día de la entrega.",
     card: { title: "Libro del edificio", text: "Añadido por tu promotora", badge: "Al día" },
@@ -122,6 +129,7 @@ export const solucion = {
   title: "Una casa en el móvil por cada vivienda que entregas.",
   text: "Tú nos das la documentación. Nosotros la ordenamos vivienda a vivienda. Tu cliente la recibe lista para usar.",
   tabsLabel: "Segmento", // aria-label del tablist
+  mockupAlt: "Pantalla de Hommi con la información de la vivienda", // TODO copy: texto alternativo
   gainLabel: "Lo que ganas",
   tabs: [
     {
@@ -138,7 +146,7 @@ export const solucion = {
       ],
       gain: "Menos carga de postventa y tu marca en el día a día del comprador.",
       mockup: "/empresas/capturas/solucion-promotoras.webp",
-      card: { title: "Incidencia · Persiana del salón", text: "Enviada con 2 fotos" },
+      card: { title: "Incidencia · Persiana del salón", text: "Enviada con 2 fotos", badge: { text: "En revisión", tone: "warn" as BadgeTone } },
     },
     {
       id: "alquiler" as SegmentoId,
@@ -153,7 +161,7 @@ export const solucion = {
       ],
       gain: "Menos llamadas, y entradas y salidas más limpias.",
       mockup: "/empresas/capturas/solucion-alquiler.webp",
-      card: { title: "Tu contrato de alquiler", text: "Se renueva el 01/09/2027" },
+      card: { title: "Tu contrato de alquiler", text: "Se renueva el 01/09/2027", badge: { text: "En vigor", tone: "ok" as BadgeTone } },
     },
     {
       id: "servicios" as SegmentoId,
@@ -168,7 +176,7 @@ export const solucion = {
       ],
       gain: "Una oferta que el usuario ha aceptado recibir convierte mejor que una llamada en frío.",
       mockup: "/empresas/capturas/solucion-servicios.webp",
-      card: { title: "Tu seguro vence el 12/03/2027", text: "Tu aseguradora · ahorra ≈ 84 € al año" },
+      card: { title: "Tu seguro vence el 12/03/2027", text: "Tu aseguradora · ahorra ≈ 84 € al año", badge: { text: "Patrocinado", tone: "neutral" as BadgeTone } },
     },
   ],
 };
@@ -207,6 +215,7 @@ export const faq = {
     title: "¿Tienes otra pregunta?",
     text: "Te la respondemos en la demo o por email, en hola@hommi.es.",
     illustration: "/empresas/ilustraciones/pregunta-otra.svg",
+    cta: "Reservar demo",
   },
 };
 
@@ -215,6 +224,7 @@ export const piloto = {
   title: "Hagamos un piloto.",
   text: "Una promoción o un grupo de viviendas durante 3 meses. Cargamos la documentación, invitamos a tus clientes y te enseñamos qué ha pasado.",
   illustration: "/empresas/ilustraciones/piloto.svg",
+  cta: "Reservar demo",
   facts: [
     { label: "Duración", value: "3 meses" },
     { label: "Tamaño", value: "De 20 a 50 viviendas" },
