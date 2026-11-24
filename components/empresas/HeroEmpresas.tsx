@@ -32,7 +32,7 @@ function DeliveryCard({ className = "" }: { className?: string }) {
 
 /**
  * Visual del hero por capas (Figma · «Visual hero», 600 × 620): círculo crema, móvil, tarjeta «Entregada por»,
- * mano con llaves y destello. Hasta `md` se usa una composición más estrecha con las mismas capas.
+ * y destello. Hasta `md` se usa una composición más estrecha con las mismas capas.
  */
 function HeroVisual() {
   return (
